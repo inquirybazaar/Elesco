@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Archivo } from 'next/font/google';
 import Icon, { ICONS } from './Icon';
+import Link from 'next/link';
 
 const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
 
 const LINKS = [
-  { href: '/range', label: 'Scooters' },
-  { href: '#savings', label: 'Savings' },
+  { href: '/products', label: 'Scooters' },
+  { href: '/blogs', label: 'Blogs' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -77,9 +78,9 @@ export default function Navbar({ phone = '+91 99104 26104', whatsappNumber = '91
           ))}
         </nav>
 
-        <a href="#top" aria-label="Elesco home" className={`w-fit rounded ${FOCUS}`}>
+        <Link href="/" aria-label="Elesco home" className={`w-fit rounded ${FOCUS}`}>
           <Image src="/logo.webp" alt="Elesco" width={255} height={85} sizes="160px" loading="eager" className="block h-auto w-[132px] lg:w-[156px]" />
-        </a>
+        </Link>
 
         <div className="flex items-center justify-end gap-3">
           <a href={phoneLink} className={`hidden min-h-12 items-center gap-2.5 whitespace-nowrap rounded-full bg-neutral-900 px-5 text-base font-semibold text-white no-underline transition-colors hover:text-[#8DC63F] xl:flex ${FOCUS}`}>
