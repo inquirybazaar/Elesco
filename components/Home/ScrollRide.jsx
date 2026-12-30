@@ -245,6 +245,7 @@ export default function ScrollRide({
           <div ref={body} className="absolute inset-0 origin-[25%_95%] will-change-transform">
             <div ref={beam} className="absolute right-[77%] top-[1%] h-[46%] w-[62%] bg-[linear-gradient(to_left,rgba(141,198,63,0.9),rgba(141,198,63,0))] opacity-0 [clip-path:polygon(100%_17%,100%_31%,0_100%,0_14%)]" />
             <Image
+              unoptimized
               src="/scooter-running.webp"
               alt=""
               width={1025}

@@ -116,6 +116,7 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
             </h1>
             <div data-enter data-scooter className={`absolute bottom-42 right-[17%] w-[clamp(140px,33vw,480px)] origin-[20%_100%] ${ENTERS}`}>
 <Image
+  unoptimized
   src="/scooter-running.webp"
   alt="Elesco electric scooter"
   width={350}

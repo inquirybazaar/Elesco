@@ -20,6 +20,7 @@ function Cover({ word, picture, tone, eager, className = '' }) {
       </span>
       <span className="absolute inset-x-[10%] bottom-[4%] h-[8%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.5),transparent)]" />
       <Image
+        unoptimized
         src={image.src}
         alt=""
         width={image.width}

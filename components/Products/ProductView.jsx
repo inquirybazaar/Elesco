@@ -63,9 +63,9 @@ export default function ProductView({ product, onStep, onClose, whatsappNumber }
       <div className="grid lg:min-h-[620px] lg:grid-cols-[1.1fr_1fr]">
         <div className="relative h-[clamp(240px,74vw,420px)] bg-[#8DC63F] lg:h-auto">
           {chosen?.photo ? (
-            <Image key={chosen.photo} src={chosen.photo} alt={`${product.name} in ${chosen.name.toLowerCase()}`} fill sizes="(max-width: 1023px) 100vw, 590px" className="object-cover" />
+            <Image unoptimized key={chosen.photo} src={chosen.photo} alt={`${product.name} in ${chosen.name.toLowerCase()}`} fill sizes="(max-width: 1023px) 100vw, 590px" className="object-cover" />
           ) : (
-            <Image key={product.src} src={product.src} alt={product.noPhoto ? '' : `Elesco ${product.name}`} fill sizes="(max-width: 1023px) 100vw, 590px" className={`object-contain p-8 pb-16 lg:p-14 lg:pb-20 ${product.noPhoto ? 'opacity-30 brightness-0' : ''}`} />
+            <Image unoptimized key={product.src} src={product.src} alt={product.noPhoto ? '' : `Elesco ${product.name}`} fill sizes="(max-width: 1023px) 100vw, 590px" className={`object-contain p-8 pb-16 lg:p-14 lg:pb-20 ${product.noPhoto ? 'opacity-30 brightness-0' : ''}`} />
           )}
           {product.noPhoto && <span className="absolute left-4 top-4 rounded-full bg-black px-3 py-1 text-sm text-white">Photo coming soon</span>}
           <div className="absolute bottom-4 left-4 flex gap-2">

@@ -206,6 +206,7 @@ export default function Hero({ whatsappNumber = '919910426104' }) {
                       style={{ width: `${Math.min(1, item.width / item.height / STAGE_RATIO) * 100}%`, aspectRatio: `${item.width} / ${item.height}` }}
                     >
                       <Image
+                        unoptimized
                         src={item.src}
                         alt={i === active ? `Elesco ${item.name} electric scooter` : ''}
                         aria-hidden={i !== active}
@@ -261,7 +262,7 @@ export default function Hero({ whatsappNumber = '919910426104' }) {
                   } ${FOCUS}`}
                 >
                   <span className="flex h-12 w-full max-w-16 shrink-0 items-center justify-center rounded-xl sm:h-14 lg:w-16 bg-[#8DC63F] p-1">
-                    <Image src={item.src} alt="" width={item.width} height={item.height} sizes="64px" className="h-full w-full object-contain" />
+                    <Image unoptimized src={item.src} alt="" width={item.width} height={item.height} sizes="64px" className="h-full w-full object-contain" />
                   </span>
                   <span className="w-full min-w-0 text-[13px] sm:text-[15px] font-bold leading-tight">{item.name}</span>
                 </button>
@@ -276,7 +277,7 @@ export default function Hero({ whatsappNumber = '919910426104' }) {
             <div aria-hidden="true" className="flex shrink-0">
               {[0, 2, 4].map((i) => (
                 <span key={i} className="-ml-3 flex size-12 items-center justify-center overflow-hidden rounded-full border-[3px] border-solid border-black bg-[#8DC63F] p-1 first:ml-0">
-                  <Image src={MODELS[i].src} alt="" width={MODELS[i].width} height={MODELS[i].height} sizes="48px" className="h-full w-full object-contain" />
+                  <Image unoptimized src={MODELS[i].src} alt="" width={MODELS[i].width} height={MODELS[i].height} sizes="48px" className="h-full w-full object-contain" />
                 </span>
               ))}
             </div>

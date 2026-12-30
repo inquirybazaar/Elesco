@@ -17,6 +17,7 @@ export default function ProductTile({ product, onOpen, whatsappNumber }) {
           <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center pb-6 text-[76px] font-extrabold tracking-[-0.05em] text-[#567d20] [font-stretch:112%]">{name.split(' ').at(-1)}</span>
         ) : (
           <Image
+            unoptimized
             src={src}
             alt={noPhoto ? '' : `Elesco ${name}`}
             width={width}

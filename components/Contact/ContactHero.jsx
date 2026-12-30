@@ -328,6 +328,7 @@ export default function ContactHero({
                   className="relative w-[70%] max-w-[420px] origin-[20%_100%]"
                 >
                   <Image
+                    unoptimized
                     src={imageSrc}
                     alt="White and orange Elesco electric scooter"
                     width={1025}

@@ -169,6 +169,7 @@ export default function FAQSection({
             />
 
             <Image
+              unoptimized
               src={imageSrc}
               alt="Group of electric scooters with a white and orange Elesco scooter in the center"
               width={1862}

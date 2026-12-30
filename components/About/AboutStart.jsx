@@ -46,6 +46,7 @@ export default function AboutStart() {
           </Link>
         </div>
         <Image
+          unoptimized
           data-lineup
           src="/faq.png"
           alt="Five Elesco electric scooters side by side, with the white and orange G Classic in front"

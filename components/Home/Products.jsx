@@ -23,6 +23,7 @@ function ProductCard({ product, onOpen }) {
       <span className="relative z-[1] mt-1.5 text-lg font-bold underline sm:text-xl decoration-[#34cf3a] decoration-[3px] underline-offset-[6px] [font-stretch:106%]">{priceText(product.price)}</span>
       <span className="absolute bottom-4 right-4 top-4 flex w-[50%] items-end justify-end">
         <Image
+          unoptimized
           src={product.src}
           alt=""
           width={product.width}

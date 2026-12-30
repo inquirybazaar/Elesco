@@ -37,7 +37,7 @@ function Review({ name, role = 'Elesco customer', stars, text, photo }) {
       <figure className="group m-0 flex w-full flex-col rounded-[28px] bg-[#22291d] p-6 transition-colors duration-300 hover:bg-[#2d3a23] sm:p-5">
         <figcaption className="flex items-center gap-4">
           <span data-face aria-hidden="true" className="relative flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#8DC63F] text-2xl font-extrabold tracking-[-0.02em] text-black xl:size-20">
-            {photo ? <Image src={photo} alt="" fill sizes="80px" className="object-cover" /> : initials(name)}
+            {photo ? <Image unoptimized src={photo} alt="" fill sizes="80px" className="object-cover" /> : initials(name)}
           </span>
           <span>
             <span className="block text-[22px] font-bold leading-tight tracking-[-0.02em]">{name}</span>

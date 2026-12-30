@@ -79,7 +79,7 @@ export default function Navbar({ phone = '+91 99104 26104', whatsappNumber = '91
         </nav>
 
         <Link href="/" aria-label="Elesco home" className={`w-fit rounded ${FOCUS}`}>
-          <Image src="/logo.webp" alt="Elesco" width={255} height={85} sizes="160px" loading="eager" className="block h-auto w-[132px] lg:w-[156px]" />
+          <Image unoptimized src="/logo.webp" alt="Elesco" width={255} height={85} sizes="160px" loading="eager" className="block h-auto w-[132px] lg:w-[156px]" />
         </Link>
 
         <div className="flex items-center justify-end gap-3">

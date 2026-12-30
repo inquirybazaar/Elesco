@@ -40,6 +40,7 @@ function VehicleCard({ side, src, label, alt }) {
       <span aria-hidden="true" className="absolute inset-x-[10%] bottom-[19%] h-[8%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.8),transparent)]" />
       <div className="absolute inset-x-[6%] bottom-[22%] top-[5%]">
         <Image
+          unoptimized
           src={src}
           alt={alt}
           fill
