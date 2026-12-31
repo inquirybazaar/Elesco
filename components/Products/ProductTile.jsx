@@ -15,7 +15,7 @@ export default function ProductTile({ product, onOpen, whatsappNumber }) {
       <div className="relative h-[240px] overflow-hidden rounded-[20px] bg-[#07100A] sm:h-[250px]">
         <span aria-hidden="true" className="absolute left-1/2 top-[58%] aspect-square w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(25,255,102,0.5),rgba(98,232,36,0.16)_58%,transparent)] transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none" />
         {noPhoto && !isScooter(name) ? (
-          <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center pb-6 text-[76px] font-extrabold tracking-[-0.05em] text-[#19FF66]/30 [font-stretch:112%]">{name.split(' ').at(-1)}</span>
+          <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center pb-6 text-[76px] font-extrabold tracking-[-0.05em] text-[#19FF66]/30">{name.split(' ').at(-1)}</span>
         ) : (
           <Image
             unoptimized
@@ -32,7 +32,7 @@ export default function ProductTile({ product, onOpen, whatsappNumber }) {
       </div>
 
       <div className="flex flex-1 flex-col px-2 pb-1 pt-4">
-        <h3 className="m-0 text-2xl font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">{name}</h3>
+        <h3 className="m-0 text-2xl font-bold leading-tight tracking-[-0.02em]">{name}</h3>
         <div className="mb-4 mt-1 flex items-baseline justify-between gap-3">
           <p className="m-0 text-[15px] text-neutral-300">{short}</p>
           {price && <p className="m-0 text-xl font-bold tabular-nums">{priceText(price)}</p>}

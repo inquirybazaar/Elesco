@@ -2,7 +2,6 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
-import { Archivo } from 'next/font/google';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -10,13 +9,6 @@ import { ArrowUpRight, Star } from 'lucide-react';
 import AnimatedHeading from '../Layout/AnimatedHeading';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const archivo = Archivo({
-  subsets: ['latin', 'latin-ext'],
-  axes: ['wdth'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-});
 
 const REVIEWS = [
   {
@@ -222,7 +214,7 @@ export default function Testimonials({
       ref={root}
       id="reviews"
       aria-labelledby="reviews-title"
-      className={`${archivo.className} relative isolate overflow-x-clip bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] leading-normal text-white`}
+      className="relative isolate overflow-x-clip bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] leading-normal text-white"
     >
       {/* Background Gradient */}
       <div

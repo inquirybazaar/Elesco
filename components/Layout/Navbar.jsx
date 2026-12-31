@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archivo } from "next/font/google";
 
 import {
   ChevronDown,
@@ -23,12 +22,6 @@ import {
   FaLinkedinIn,
   FaXTwitter,
 } from "react-icons/fa6";
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
 
 // ==========================================
 // NAVIGATION LINKS
@@ -260,7 +253,7 @@ export default function Navbar({
   return (
     <header
       ref={headerRef}
-      className={`${archivo.className} sticky -top-[43px] z-[999] w-full text-white`}
+      className="sticky -top-[43px] z-[999] w-full text-white"
     >
       {/* ====================================== */}
       {/* BACKGROUND */}

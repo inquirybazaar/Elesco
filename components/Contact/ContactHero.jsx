@@ -2,19 +2,12 @@
 
 import { useId, useRef, useState } from "react";
 import Image from "next/image";
-import { Archivo } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
 
 // `hint` is what the scooter says, and the placeholder of the message box.
 const ENQUIRY_TYPES = [
@@ -278,7 +271,7 @@ export default function ContactHero({
       ref={root}
       id="contact-hero"
       aria-labelledby={`${id}-title`}
-      className={`${archivo.className} overflow-x-clip bg-[#1b1b1b] py-10 leading-normal text-white [color-scheme:dark] lg:py-14`}
+      className="overflow-x-clip bg-[#1b1b1b] py-10 leading-normal text-white [color-scheme:dark] lg:py-14"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
@@ -287,7 +280,7 @@ export default function ContactHero({
             <h1
               id={`${id}-title`}
               data-enter
-              className={`m-0 text-[clamp(42px,5.6vw,76px)] font-extrabold leading-[1.02] tracking-[-0.045em] [font-stretch:108%] ${ENTERS}`}
+              className={`m-0 text-[clamp(42px,5.6vw,76px)] font-extrabold leading-[1.02] tracking-[-0.045em] ${ENTERS}`}
             >
               <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
                 <span data-line className="block">Get in touch</span>

@@ -77,7 +77,7 @@ export default function ProductView({ product, onStep, onClose, whatsappNumber }
         <div className="flex flex-col px-6 pt-6 sm:px-9 sm:pt-9 lg:pb-9">
           <div aria-live="polite" className="lg:pr-14">
             <p className="m-0 text-base text-neutral-600">{groupName(product.group)}</p>
-            <h3 id="product-view-title" className="m-0 mt-1 text-[clamp(34px,4.4vw,50px)] font-extrabold leading-none tracking-[-0.03em] [font-stretch:110%]">{product.name}</h3>
+            <h3 id="product-view-title" className="m-0 mt-1 text-[clamp(34px,4.4vw,50px)] font-extrabold leading-none tracking-[-0.03em]">{product.name}</h3>
           </div>
           <p className="mb-0 mt-4 text-lg leading-snug text-neutral-700">{product.text}</p>
 
@@ -117,7 +117,7 @@ export default function ProductView({ product, onStep, onClose, whatsappNumber }
           </dl>
 
           <div className="sticky bottom-0 -mx-6 mt-auto bg-white px-6 pb-5 pt-5 sm:-mx-9 sm:px-9 lg:static lg:pb-0 lg:pt-7">
-            {product.price && <p className="mb-4 mt-0 text-3xl font-extrabold [font-stretch:110%]">{priceText(product.price)}</p>}
+            {product.price && <p className="mb-4 mt-0 text-3xl font-extrabold">{priceText(product.price)}</p>}
             <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className={`flex min-h-14 items-center justify-center rounded-xl bg-[#34cf3a] px-5 py-3 text-center text-lg font-bold text-black no-underline transition-colors hover:bg-[#8DC63F] ${ON_LIGHT}`}>
               {product.price ? 'Book on WhatsApp' : 'Get price on WhatsApp'}
             </a>

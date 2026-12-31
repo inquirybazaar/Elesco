@@ -16,7 +16,7 @@ export default function AskQuestion({ whatsappNumber = '919910426104' }) {
   return (
     <section aria-labelledby="ask-title" className="bg-[#8DC63F] text-black">
       <div className="mx-auto grid max-w-[1280px] items-center gap-x-14 gap-y-7 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20">
-        <h2 id="ask-title" className="m-0 text-balance text-[clamp(36px,5vw,66px)] font-extrabold leading-[1.02] tracking-[-0.045em] [font-stretch:108%]">Still have a question?</h2>
+        <h2 id="ask-title" className="m-0 text-balance text-[clamp(36px,5vw,66px)] font-extrabold leading-[1.02] tracking-[-0.045em]">Still have a question?</h2>
         <form onSubmit={ask}>
           <label htmlFor="blog-question" className="block text-lg font-bold">Ask us and we will reply on WhatsApp</label>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row">

@@ -34,7 +34,7 @@ export default function AboutStart() {
   return (
     <section ref={root} aria-labelledby="start-title" className="overflow-x-clip bg-[#050805] text-white">
       <div className="bg-[radial-gradient(ellipse_50%_42%_at_50%_68%,rgba(25,255,102,0.3),rgba(98,232,36,0.09)_55%,transparent),linear-gradient(180deg,#050805_0%,#09150D_55%,#050805_100%)] px-5 pb-28 pt-16 text-center sm:px-8 lg:pb-36 md:pt-15">
-        <h2 id="start-title" data-rise className="mx-auto my-0 max-w-[16ch] text-balance text-[clamp(38px,5.6vw,56px)] font-extrabold leading-none tracking-[-0.045em] [font-stretch:108%]">
+        <h2 id="start-title" data-rise className="mx-auto my-0 max-w-[16ch] text-balance text-[clamp(38px,5.6vw,56px)] font-extrabold leading-none tracking-[-0.045em]">
           Come and <span className="bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent">ride electric</span> with us
         </h2>
         <p data-rise className="mx-auto mb-0 mt-5 max-w-[50ch] text-lg leading-relaxed text-neutral-300">
@@ -65,7 +65,7 @@ export default function AboutStart() {
                 <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-2xl bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black"><Icon size={27} /></span>
                 <ArrowUpRight size={24} aria-hidden="true" className="text-[#19FF66] transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none" />
               </span>
-              <strong className="mt-6 text-2xl font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">{title}</strong>
+              <strong className="mt-6 text-2xl font-bold leading-tight tracking-[-0.02em]">{title}</strong>
               <span className="mt-2 text-base leading-relaxed text-neutral-300">{text}</span>
             </Link>
           </div>

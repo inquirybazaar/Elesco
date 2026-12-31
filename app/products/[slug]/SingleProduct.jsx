@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Archivo } from 'next/font/google';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -20,8 +19,6 @@ import {
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
 
 // Facts come from www.elesco.co.in.
 const PRICE = null; // Ex-showroom price in rupees, for example 95000. While it is null the page asks people to message for it.
@@ -121,7 +118,7 @@ const METRO = strip(640, 150, `<g fill="#1b3626"><path d="M0 34h640v15H0Z"/><pat
 const ROAD = strip(144, 6, '<path fill="#fff" d="M0 0h72v6H0Z"/>');
 
 const WRAP = 'mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12';
-const HEADING = 'm-0 text-balance text-[clamp(38px,4.2vw,56px)] font-extrabold leading-[1.02] tracking-[-0.04em] [font-stretch:110%]';
+const HEADING = 'm-0 text-balance text-[clamp(38px,4.2vw,56px)] font-extrabold leading-[1.02] tracking-[-0.04em]';
 const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px]';
 const ON_DARK = `${FOCUS} focus-visible:outline-white`;
 const BUTTON = 'inline-flex min-h-14 items-center justify-center rounded-full px-7 text-center text-base font-bold no-underline transition-colors';
@@ -256,7 +253,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
     const pan = (at) => Math.max(-(zoom - 1) * 50, Math.min((zoom - 1) * 50, (50 - at) * zoom));
 
     return (
-        <main ref={root} className={`${archivo.className} overflow-x-clip bg-[#050805] leading-normal text-white`}>
+        <main ref={root} className="overflow-x-clip bg-[#050805] leading-normal text-white">
             {/* Choose and buy */}
             <section aria-labelledby="product-title" className={`${WRAP} pb-12 pt-5 lg:pb-16`}>
                 <nav aria-label="Breadcrumb" className="text-[15px]">
@@ -282,7 +279,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                         {/* Product Heading */}
                         <h1
                             id="product-title"
-                            className="m-0 text-[clamp(48px,6.4vw,88px)] font-extrabold leading-[0.95] tracking-[-0.05em] [font-stretch:112%]"
+                            className="m-0 text-[clamp(48px,6.4vw,88px)] font-extrabold leading-[0.95] tracking-[-0.05em]"
                         >
                             G Classic
                         </h1>

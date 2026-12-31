@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { Archivo } from 'next/font/google';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import Icon, { ICONS } from '../Layout/Icon';
@@ -10,8 +9,6 @@ import Icon, { ICONS } from '../Layout/Icon';
 gsap.registerPlugin(useGSAP);
 
 // Theme: black, #8DC63F and #34cf3a.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
-
 const RUNNING_COST = 'Charges at home and costs about 10 to 15 paise for each kilometre.';
 
 // Measured in pixels on each photo.
@@ -152,10 +149,10 @@ export default function Hero({ whatsappNumber = '919910426104' }) {
   const whatsapp = (text) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 
   return (
-    <div id="top" className={`${archivo.className} bg-black leading-normal text-white`}>
+    <div id="top" className="bg-black leading-normal text-white">
       <div className="mx-auto flex max-w-[1600px] flex-col px-5 pb-8 lg:h-[calc(100svh-var(--navbar-height))] lg:max-h-[840px] lg:min-h-[560px] lg:pb-5">
         <section id="range" aria-label="Elesco electric scooters" className="relative flex flex-1 flex-col [container-type:inline-size] lg:block lg:[container-type:size]">
-          <h1 className="relative z-[4] m-0 pt-5 text-[clamp(32px,11.8cqw,64px)] font-bold leading-[1.12] tracking-[-0.03em] [font-stretch:106%] lg:absolute lg:left-4 lg:top-0 lg:pt-4 lg:text-[clamp(44px,min(4.5cqw,9.6cqh),68px)]">
+          <h1 className="relative z-[4] m-0 pt-5 text-[clamp(32px,11.8cqw,64px)] font-bold leading-[1.12] tracking-[-0.03em] lg:absolute lg:left-4 lg:top-0 lg:pt-4 lg:text-[clamp(44px,min(4.5cqw,9.6cqh),68px)]">
             <span className="flex items-center gap-[0.3em] whitespace-nowrap">
               Super fast
               <span aria-hidden="true" className="flex">
@@ -228,7 +225,7 @@ export default function Hero({ whatsappNumber = '919910426104' }) {
 
           <div className="z-[4] mt-6 flex items-end justify-between gap-5 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:h-[236px] lg:w-[272px] lg:items-start lg:pl-4 lg:pr-5 lg:pt-7">
             <div aria-live="polite" className="min-w-0">
-              <h2 className="m-0 text-[34px] font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">{model.name}</h2>
+              <h2 className="m-0 text-[34px] font-bold leading-tight tracking-[-0.02em]">{model.name}</h2>
               <p className="m-0 text-base text-[#8DC63F]">{model.detail}</p>
               <p className="mb-0 mt-4 max-w-[44ch] text-base text-neutral-200">{model.text}</p>
             </div>

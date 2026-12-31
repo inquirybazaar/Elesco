@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { Archivo } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,12 +8,6 @@ import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { LOCATIONS, directionsTo } from "./locations";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px]";
@@ -73,13 +66,13 @@ export default function VisitUs({
       ref={root}
       id="visit"
       aria-labelledby="visit-title"
-      className={`${archivo.className} overflow-x-clip bg-[#8DC63F] leading-normal text-black`}
+      className="overflow-x-clip bg-[#8DC63F] leading-normal text-black"
     >
       <div className="mx-auto grid max-w-[1480px] items-center gap-x-16 gap-y-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.25fr_1fr] lg:px-12 md:py-12">
         <div className="min-w-0">
           <h2
             id="visit-title"
-            className="m-0 text-[clamp(38px,5.2vw,58px)] font-extrabold leading-[1.02] tracking-[-0.04em] [font-stretch:108%]"
+            className="m-0 text-[clamp(38px,5.2vw,58px)] font-extrabold leading-[1.02] tracking-[-0.04em]"
           >
             <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
               <span data-line className="block">Come and see us</span>

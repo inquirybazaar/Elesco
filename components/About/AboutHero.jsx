@@ -44,7 +44,7 @@ export default function AboutHero() {
   {/* Hero Heading */}
   <h1
     id="hero-title"
-    className="m-0 text-[clamp(44px,5.3vw,82px)] font-extrabold leading-[1.02] tracking-[-0.055em] [font-stretch:106%]"
+    className="m-0 text-[clamp(44px,5.3vw,82px)] font-extrabold leading-[1.02] tracking-[-0.055em]"
   >
     {[
       {

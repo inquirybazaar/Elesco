@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Archivo } from "next/font/google";
 
 import {
   ArrowRight,
@@ -11,12 +10,6 @@ import {
   Pause,
   X,
 } from "lucide-react";
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
 
 // ==========================================
 // HERO SLIDES
@@ -163,7 +156,7 @@ export default function Hero2() {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         style={{ "--horizon": currentSlide.horizon }}
-        className={`${archivo.className} relative isolate -mt-[var(--navbar-full)] flex w-full flex-col overflow-hidden bg-[#010502] leading-normal text-white lg:min-h-[clamp(720px,100svh,1100px)]`}
+        className="relative isolate -mt-[var(--navbar-full)] flex w-full flex-col overflow-hidden bg-[#010502] leading-normal text-white lg:min-h-[clamp(720px,100svh,1100px)]"
       >
         {/* ====================================== */}
         {/* BACKGROUND IMAGE SLIDER */}

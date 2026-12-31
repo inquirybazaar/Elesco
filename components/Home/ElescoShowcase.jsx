@@ -2,15 +2,12 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Archivo } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Zap } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "swap" });
 
 const features = [
   {
@@ -82,7 +79,7 @@ export default function ElescoShowcase() {
   <section
     ref={root}
     aria-label="Elesco scooter designs"
-    className={`${archivo.className} overflow-hidden bg-[#1B1B1B] pt-5 leading-normal text-white`}
+    className="overflow-hidden bg-[#1B1B1B] pt-5 leading-normal text-white"
   >
     {/* ====================================== */}
     {/* MAIN BANNER */}

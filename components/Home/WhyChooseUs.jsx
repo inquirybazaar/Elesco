@@ -1,13 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Archivo } from 'next/font/google';
 import Icon from '../Layout/Icon';
 import AnimatedHeading from '../Layout/AnimatedHeading';
 
 // Dark Elesco theme: near-black surfaces, #8DC63F and #34cf3a accents.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
-
 const BOLT = 'M13 2 5 13.5h6L10 22l9-12.5h-6.5Z';
 // The same starting values as the savings calculator.
 const PETROL_PRICE = 100;
@@ -177,7 +174,7 @@ export default function WhyChooseUs() {
    <section
   id="why-us"
   aria-labelledby="why-title"
-  className={`${archivo.className} relative isolate overflow-hidden bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] leading-normal text-white`}
+  className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] leading-normal text-white"
 >
   {/* Background Gradient */}
   <div
@@ -198,7 +195,7 @@ export default function WhyChooseUs() {
           id="why-title"
           stagger={0.025}
           delay={0.1}
-          className="m-0 mt-5 text-balance text-[clamp(38px,5.2vw,64px)] font-bold leading-[1.04] tracking-[-0.035em] [font-stretch:106%] [&>span:last-child]:text-[#19FF66]"
+          className="m-0 mt-5 text-balance text-[clamp(38px,5.2vw,64px)] font-bold leading-[1.04] tracking-[-0.035em] [&>span:last-child]:text-[#19FF66]"
         >
           Four good reasons to ride an Elesco
         </AnimatedHeading>
@@ -353,7 +350,7 @@ export default function WhyChooseUs() {
                     </span>
 
                     {/* Card Title */}
-                    <h3 className="m-0 text-[clamp(21px,2vw,26px)] font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">
+                    <h3 className="m-0 text-[clamp(21px,2vw,26px)] font-bold leading-tight tracking-[-0.02em]">
                       {title}
                     </h3>
                   </div>

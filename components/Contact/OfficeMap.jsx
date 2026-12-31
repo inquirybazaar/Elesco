@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { Archivo } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,12 +8,6 @@ import { MapPin } from "lucide-react";
 import { LOCATIONS } from "./locations";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px]";
@@ -66,7 +59,7 @@ export default function OfficeMap({ chosen, onChoose }) {
   );
 
   return (
-    <div ref={root} className={`${archivo.className} overflow-x-clip leading-normal`}>
+    <div ref={root} className="overflow-x-clip leading-normal">
       <section id="map" aria-labelledby="map-title" className="bg-black text-white">
         <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 md:px-12 md:py-12">
           <div className="text-center">
@@ -77,7 +70,7 @@ export default function OfficeMap({ chosen, onChoose }) {
             <h2
               id="map-title"
               data-rise
-              className="m-0 mt-5 text-balance text-[clamp(36px,4.8vw,70px)] font-extrabold leading-[1.04] tracking-[-0.04em] [font-stretch:108%]"
+              className="m-0 mt-5 text-balance text-[clamp(36px,4.8vw,70px)] font-extrabold leading-[1.04] tracking-[-0.04em]"
             >
               Find us on the map
             </h2>
@@ -126,7 +119,7 @@ export default function OfficeMap({ chosen, onChoose }) {
         aria-label="Get in touch: go to the enquiry form"
         className={`group block bg-[#8DC63F] px-5 py-14 text-center text-black no-underline transition-colors duration-500 hover:bg-[#34cf3a] focus-visible:-outline-offset-8 focus-visible:outline-black lg:py-20 ${FOCUS}`}
       >
-        <span aria-hidden="true" className="relative inline-block text-[clamp(28px,10.6vw,184px)] font-extrabold uppercase leading-[0.95] tracking-[-0.045em] [font-stretch:112%]">
+        <span aria-hidden="true" className="relative inline-block text-[clamp(28px,10.6vw,184px)] font-extrabold uppercase leading-[0.95] tracking-[-0.045em]">
           <span className="flex overflow-hidden whitespace-pre pt-[0.04em]">
             {[..."Get in touch"].map((letter, index) => (
               <span key={index} data-letter className="block">

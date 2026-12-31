@@ -111,7 +111,7 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
       <section ref={banner} id="top" aria-labelledby="products-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_45%_75%_at_68%_45%,rgba(25,255,102,0.26),rgba(98,232,36,0.08)_55%,transparent),linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="relative flex h-[clamp(210px,31vw,430px)] items-end">
-            <h1 id="products-title" data-enter aria-label="Range" className={`m-0 flex overflow-hidden whitespace-nowrap text-[clamp(48px,19vw,290px)] lg:text-[clamp(60px,20.5vw,290px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-white [font-stretch:104%] ${ENTERS}`}>
+            <h1 id="products-title" data-enter aria-label="Range" className={`m-0 flex overflow-hidden whitespace-nowrap text-[clamp(48px,19vw,290px)] lg:text-[clamp(60px,20.5vw,290px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-white ${ENTERS}`}>
               {[...TITLE].map((letter, i) => <span key={i} data-letter aria-hidden="true" className="block bg-[linear-gradient(180deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text pr-[0.03em] pt-[0.06em] text-transparent">{letter}</span>)}
             </h1>
             <div data-enter data-scooter className={`absolute bottom-[13vw] right-[17%] lg:bottom-42 w-[clamp(140px,33vw,480px)] origin-[20%_100%] ${ENTERS}`}>
@@ -128,7 +128,7 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
           </div>
 
           <div data-bar className="relative -mb-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-t-[28px] border border-b-0 border-solid border-[#19FF66]/20 bg-[#09150D] px-5 pb-5 pt-6 text-white sm:px-8">
-            <p className="m-0 text-[clamp(24px,2.6vw,34px)] font-bold leading-tight tracking-[-0.03em] [font-stretch:106%]">Find the Elesco for you</p>
+            <p className="m-0 text-[clamp(24px,2.6vw,34px)] font-bold leading-tight tracking-[-0.03em]">Find the Elesco for you</p>
             <form role="search" onSubmit={(event) => { event.preventDefault(); toResults(); }} className="flex w-full items-center rounded-full border border-solid border-[#19FF66]/25 bg-[#050805] p-1.5 pl-5 focus-within:outline focus-within:outline-[3px] focus-within:outline-[#19FF66] md:w-[440px]">
               <Search size={20} aria-hidden="true" className="shrink-0 text-[#19FF66]" />
               <input

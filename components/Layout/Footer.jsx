@@ -1,11 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Archivo } from 'next/font/google';
 
 // Theme: black, #8DC63F and #34cf3a.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
-
 const EXPLORE = [
   { label: 'Scooters', href: '#range' },
   { label: 'Savings calculator', href: '#savings' },
@@ -156,7 +153,7 @@ export default function Footer({ year, whatsappNumber = '919910426104', phone = 
   };
 
   return (
-    <footer ref={footer} id="contact" className={`${archivo.className} relative bg-[#34cf3a] leading-normal`}>
+    <footer ref={footer} id="contact" className="relative bg-[#34cf3a] leading-normal">
       <div className="relative z-10 bg-black text-white">
         <div className="px-5 pb-5 md:pb-2 pt-14 sm:px-8 md:px-12 md:pt-10">
           <div className="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-4 xl:grid-cols-[1fr_0.8fr_1.5fr_1.3fr_1.8fr]">
@@ -203,7 +200,7 @@ export default function Footer({ year, whatsappNumber = '919910426104', phone = 
 
       {/* Pinned to the bottom of the screen, so the black links slide up and uncover it. */}
       <div ref={panel} className="sticky bottom-0 z-0 flex min-h-[clamp(270px,32vh,400px)] flex-col justify-end gap-5 overflow-hidden bg-[#34cf3a] px-5 pb-6 pt-6 text-black sm:px-8 md:min-h-[clamp(200px,50vh,480px)] md:px-12 md:pb-5 md:pt-2">
-        <p className="m-0 text-[clamp(32px,5vw,46px)] font-normal leading-[1.05] tracking-[-0.03em] [font-stretch:104%]">Made in Delhi <span className="block">since 2007</span></p>
+        <p className="m-0 text-[clamp(32px,5vw,46px)] font-normal leading-[1.05] tracking-[-0.03em]">Made in Delhi <span className="block">since 2007</span></p>
         <Wordmark open={open} />
       </div>
     </footer>

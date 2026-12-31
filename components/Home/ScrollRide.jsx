@@ -2,13 +2,10 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Archivo } from 'next/font/google';
 
 // Theme: black, #8DC63F and #34cf3a. The darker greens are those two mixed with black.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
-
 const NUMBER =
-  'grid whitespace-nowrap font-extrabold leading-[0.95] tracking-[-0.04em] [font-stretch:114%] ' +
+  'grid whitespace-nowrap font-extrabold leading-[0.95] tracking-[-0.04em] ' +
   'text-[clamp(46px,max(min(10.5cqw,20cqh),min(17cqw,10cqh)),140px)] [&>*]:[grid-area:1/1]';
 const LABEL = 'mt-2 text-[clamp(16px,2.6cqh,20px)] text-white';
 const CITY = 'absolute right-0 bottom-[var(--road)] h-[clamp(200px,44cqh,360px)] w-auto will-change-transform';
@@ -164,7 +161,7 @@ export default function ScrollRide({
   return (
     <section
       ref={ride}
-      className={`${archivo.className} group relative bg-black leading-[1.4] [--road:clamp(64px,11cqh,84px)] motion-safe:h-[calc(100svh-var(--header)+2600px)]`}
+      className="group relative bg-black leading-[1.4] [--road:clamp(64px,11cqh,84px)] motion-safe:h-[calc(100svh-var(--header)+2600px)]"
       style={{ '--header': `${headerHeight}px` }}
       aria-label="What a ride costs"
     >
@@ -226,9 +223,9 @@ export default function ScrollRide({
         {SIGNS.map((at, i) => (
           <div key={at} ref={(el) => { signs.current[i] = el; }} className="absolute left-1/2 bottom-[calc(var(--road)-6px)] z-[2] h-[42cqh] w-0 will-change-transform">
             <div className="absolute inset-y-0 -left-1 w-2 bg-[#34cf3a]" />
-            <div className="absolute left-0 top-0 -translate-x-1/2 whitespace-nowrap rounded-lg border-4 border-[#34cf3a] bg-black px-[18px] pb-[9px] pt-2.5 text-center text-[clamp(20px,3.6cqh,30px)] font-extrabold leading-[1.05] text-[#34cf3a] [font-stretch:112%]">
+            <div className="absolute left-0 top-0 -translate-x-1/2 whitespace-nowrap rounded-lg border-4 border-[#34cf3a] bg-black px-[18px] pb-[9px] pt-2.5 text-center text-[clamp(20px,3.6cqh,30px)] font-extrabold leading-[1.05] text-[#34cf3a]">
               {at} km
-              <small className="mt-1 block text-[0.58em] font-semibold text-white [font-stretch:100%]">₹{(at * costPerKm).toFixed(2)} so far</small>
+              <small className="mt-1 block text-[0.58em] font-semibold text-white">₹{(at * costPerKm).toFixed(2)} so far</small>
             </div>
           </div>
         ))}

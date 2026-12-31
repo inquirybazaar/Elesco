@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Archivo } from "next/font/google";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,12 +22,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // ==========================================
 // GOOGLE FONT
 // ==========================================
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
 
 // ==========================================
 // BUTTON STYLE
@@ -204,7 +197,7 @@ export default function RideUpgrade({
     <section
       ref={root}
       aria-labelledby="upgrade-title"
-      className={`${archivo.className} overflow-hidden bg-[#1C1C1C] px-5 py-14 text-center leading-normal text-white sm:px-8 md:py-16 lg:py-20`}
+      className="overflow-hidden bg-[#1C1C1C] px-5 py-14 text-center leading-normal text-white sm:px-8 md:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1540px]">
 

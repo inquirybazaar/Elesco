@@ -99,7 +99,7 @@ export default function AboutIntro({
       className="overflow-x-clip bg-[radial-gradient(ellipse_65%_38%_at_50%_0%,rgba(25,255,102,0.12),transparent),linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] text-white">
       <div className="mx-auto max-w-[1280px] px-5 pb-16 pt-12 sm:px-8 lg:px-12 lg:pb-24 lg:pt-20">
         <div className="text-center">
-          <h2 id="about-title" className="mx-auto my-0 max-w-[13em] text-balance text-[clamp(38px,5vw,68px)] font-extrabold leading-[1.02] tracking-[-0.045em] [font-stretch:108%]">
+          <h2 id="about-title" className="mx-auto my-0 max-w-[13em] text-balance text-[clamp(38px,5vw,68px)] font-extrabold leading-[1.02] tracking-[-0.045em]">
             Made in <span className="bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent">Delhi</span> for the roads you ride
           </h2>
           <p className="mx-auto mb-0 mt-5 max-w-[50ch] text-balance text-lg leading-relaxed text-neutral-300">
@@ -121,7 +121,7 @@ export default function AboutIntro({
           {STATS.map(({ value, label, isYear }, i) => (
             <div key={label} className={`flex flex-col-reverse justify-end border-[#19FF66]/15 px-3 text-center ${i % 2 ? 'border-l' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
               <dt className="mt-2 text-sm leading-snug text-neutral-300 sm:text-base">{label}</dt>
-              <dd className="m-0 text-[clamp(20px,6.4vw,34px)] font-extrabold leading-none tracking-[-0.04em] text-[#19FF66] tabular-nums [font-stretch:108%] lg:text-[clamp(32px,3.7vw,48px)]">
+              <dd className="m-0 text-[clamp(20px,6.4vw,34px)] font-extrabold leading-none tracking-[-0.04em] text-[#19FF66] tabular-nums lg:text-[clamp(32px,3.7vw,48px)]">
                 {isYear ? value : (
                   <>
                     <span className="sr-only">{show(value)}</span>

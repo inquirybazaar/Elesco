@@ -1,11 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { Archivo } from 'next/font/google';
 
 // Theme: black, #8DC63F and #34cf3a.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
-
 const RIDING_DAYS = 30; // per month
 const PERIODS = [1, 3, 5]; // years
 
@@ -16,7 +13,7 @@ const FIELDS = [
 ];
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black';
-const WIDE = '[font-stretch:112%]';
+const WIDE = '';
 
 const number = (n) => Math.round(n).toLocaleString('en-IN');
 const rupees = (n) => `₹${number(n)}`;
@@ -178,10 +175,10 @@ export default function SavingsCalculator({ costPerKm = 0.15, whatsappNumber = '
     'Please send me a scooter price.';
 
   return (
-    <section id="savings" aria-labelledby="savings-title" className={`${archivo.className} bg-[#8DC63F] leading-normal text-black`}>
+    <section id="savings" aria-labelledby="savings-title" className="bg-[#8DC63F] leading-normal text-black">
       <div className="mx-auto grid max-w-[1280px] gap-x-20 gap-y-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:px-12 lg:py-24">
         <div className="min-w-0">
-          <h2 id="savings-title" className="m-0 text-balance text-[clamp(38px,5.2vw,52px)] font-extrabold leading-none tracking-[-0.035em] [font-stretch:114%]">
+          <h2 id="savings-title" className="m-0 text-balance text-[clamp(38px,5.2vw,52px)] font-extrabold leading-none tracking-[-0.035em]">
             What would you save on petrol?
           </h2>
 

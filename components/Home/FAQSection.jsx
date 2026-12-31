@@ -3,15 +3,8 @@
 import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Archivo } from "next/font/google";
 import { ArrowRight, Plus, Minus } from "lucide-react";
 import { FaInstagram, FaWhatsapp, FaLinkedinIn } from "react-icons/fa";
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
 
 const FAQS = [
   {
@@ -67,7 +60,7 @@ export default function FAQSection({
   <section
   id="faq"
   aria-labelledby={`${id}-heading`}
-  className={`${archivo.className} bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] py-14 text-white md:py-16 lg:py-20`}
+  className="bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] py-14 text-white md:py-16 lg:py-20"
 >
   <div className="mx-auto grid max-w-[1280px] gap-x-10 gap-y-8 px-5 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:grid-rows-[auto_1fr] lg:items-start lg:px-12">
     

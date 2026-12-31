@@ -1,11 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Archivo } from 'next/font/google';
 
 // Theme: black, with the green gradient #A5FA00, #62E824, #0AC652 used across the home page.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
-
 const CHAPTERS = [
   { name: 'G Classic' },
   {
@@ -421,7 +418,7 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
   const message = 'Hello Elesco, please send me the price of the G Classic in white and orange.';
 
   return (
-    <section ref={section} aria-labelledby="story-title" style={{ height: `${SCREENS * 100 + 100}svh` }} className={`${archivo.className} relative bg-[#090B09] leading-normal text-white`}>
+    <section ref={section} aria-labelledby="story-title" style={{ height: `${SCREENS * 100 + 100}svh` }} className="relative bg-[#090B09] leading-normal text-white">
       <div ref={stage} style={{ top: headerHeight, height: `calc(100svh - ${headerHeight}px)` }} className="sticky overflow-hidden bg-[linear-gradient(180deg,#090B09_0%,#0b120a_38%,#132510_71%,#0c160a_72%,#070907_100%)] [container-type:size]">
         <div ref={clouds} aria-hidden="true" className="absolute inset-y-0 -left-[35%] w-[150%] bg-[radial-gradient(22%_30%_at_24%_34%,rgba(10,198,82,.13),transparent),radial-gradient(22%_30%_at_78%_30%,rgba(165,250,0,.09),transparent)]" />
 
@@ -447,14 +444,14 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
             {item.note && <p className="absolute inset-x-5 top-[calc(100cqh-94px)] m-0 text-center text-sm text-neutral-300">{item.note}</p>}
             {i === 0 ? (
               <div className="text-center">
-                {/* <h2 id="story-title" className="m-0 text-[clamp(52px,min(14cqh,15cqw),150px)] font-extrabold leading-[0.92] tracking-[-0.04em] [font-stretch:114%]">G Classic</h2> */}
+                {/* <h2 id="story-title" className="m-0 text-[clamp(52px,min(14cqh,15cqw),150px)] font-extrabold leading-[0.92] tracking-[-0.04em]">G Classic</h2> */}
                 {/* <p className="m-0 mt-2 text-[clamp(17px,2.6cqh,24px)] font-medium">Built for everyday commuting</p> */}
               </div>
             ) : (
               <div className="flex flex-col gap-[clamp(12px,2.4cqh,24px)] lg:flex-row lg:items-start lg:justify-between lg:gap-10">
                 <div className="lg:max-w-[min(29cqw,420px)]">
                   <p className="m-0 mt-16 w-fit lg:mt-40 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] bg-clip-text text-transparent text-[clamp(20px,3.4cqh,30px)] font-bold leading-none">.0{i}</p>
-                  <h3 className="m-0 mt-2 text-balance text-[clamp(28px,min(6.4cqh,4.4cqw),58px)] font-extrabold leading-[0.98] tracking-[-0.03em] [font-stretch:110%] max-lg:text-[clamp(26px,4.6cqh,44px)]">{item.title}</h3>
+                  <h3 className="m-0 mt-2 text-balance text-[clamp(28px,min(6.4cqh,4.4cqw),58px)] font-extrabold leading-[0.98] tracking-[-0.03em] max-lg:text-[clamp(26px,4.6cqh,44px)]">{item.title}</h3>
                   <p className="m-0 mt-3 max-w-[37ch] text-[clamp(16px,2.1cqh,19px)] leading-snug text-neutral-300 max-lg:max-w-[44ch] [@media(max-height:620px)]:hidden">{item.text}</p>
                 </div>
                 {item.specs && (

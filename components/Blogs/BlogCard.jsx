@@ -13,7 +13,7 @@ function Cover({ word, picture, tone, eager, className = '' }) {
   return (
     <span aria-hidden="true" className={`@container relative block overflow-hidden ${TONES[tone]} ${className}`}>
       <span
-        className={`absolute inset-x-0 top-[5%] block text-center font-extrabold leading-none tracking-[-0.06em] [font-stretch:106%] ${EASE} group-hover:-translate-x-[3%]`}
+        className={`absolute inset-x-0 top-[5%] block text-center font-extrabold leading-none tracking-[-0.06em] ${EASE} group-hover:-translate-x-[3%]`}
         style={{ fontSize: `${Math.min(41, 142 / word.length)}cqw` }}
       >
         {word}
@@ -51,7 +51,7 @@ export function FeaturedBlog({ blog }) {
       <Cover {...blog} eager className="m-3 aspect-[4/3] rounded-[20px] lg:mr-0 lg:aspect-auto lg:min-h-[480px]" />
       <span className="flex flex-col p-6 pt-3 sm:p-8 lg:p-11">
         <span className="self-start rounded-full bg-black px-4 py-1.5 text-[15px] font-bold text-[#8DC63F]">Newest</span>
-        <span role="heading" aria-level={2} className="mt-5 block text-balance text-[clamp(28px,3.3vw,46px)] font-extrabold leading-[1.06] tracking-[-0.035em] [font-stretch:106%]">{blog.title}{newTab(blog.href)}</span>
+        <span role="heading" aria-level={2} className="mt-5 block text-balance text-[clamp(28px,3.3vw,46px)] font-extrabold leading-[1.06] tracking-[-0.035em]">{blog.title}{newTab(blog.href)}</span>
         <span className="mt-4 block max-w-[46ch] text-lg leading-relaxed">{blog.text}</span>
         <span className="mt-8 flex flex-wrap items-center justify-between gap-5 lg:mt-auto lg:pt-8">
           <Details {...blog} />
