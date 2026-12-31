@@ -198,10 +198,13 @@ export default function ScrollRide({
 
         <div className="relative z-[5] mx-auto flex max-w-[1376px] flex-wrap justify-between gap-x-10 gap-y-3 px-[clamp(20px,4cqw,48px)] pt-[clamp(18px,min(4cqw,6cqh),52px)] tabular-nums">
           <div>
-            <div className={`${NUMBER} text-[#8DC63F]`}>
-              <span className="invisible">{TRIP} km</span>
-              <span><span ref={kmText}>0</span> km</span>
-            </div>
+           <div className={`${NUMBER}`}>
+  <span className="invisible">{TRIP} km</span>
+
+  <span className="bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent">
+    <span ref={kmText}>0</span> km
+  </span>
+</div>
             <div className={LABEL}>on the road</div>
           </div>
           <div>
@@ -240,7 +243,7 @@ export default function ScrollRide({
             <i className={`${WIND} left-[16%] top-full w-[66%]`} />
           </div>
           <div ref={body} className="absolute inset-0 origin-[25%_95%] will-change-transform">
-            <div ref={beam} className="absolute right-[77%] top-[1%] h-[46%] w-[62%] bg-[linear-gradient(to_left,rgba(141,198,63,0.9),rgba(141,198,63,0))] opacity-0 [clip-path:polygon(100%_17%,100%_31%,0_100%,0_14%)]" />
+            <div ref={beam} className="absolute right-[77%] top-[20%] h-[46%] w-[62%] bg-[linear-gradient(to_left,rgba(141,198,63,0.9),rgba(141,198,63,0))] opacity-0 [clip-path:polygon(100%_17%,100%_31%,0_100%,0_14%)]" />
             <Image
               unoptimized
               src="/scooter-running.webp"
