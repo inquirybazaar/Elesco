@@ -339,11 +339,7 @@ export default function Products() {
                     </div>
                   </Link>
                   <div className="absolute right-4 top-4 flex flex-col gap-2 transition-all duration-300 [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-                    <button type="button" aria-pressed={isWishlisted} aria-label={`Favorite ${product.name}`}
-                      onClick={() => toggleWishlist(product.id)}
-                      className="grid size-10 cursor-pointer place-items-center rounded-full bg-gradient-to-tr from-[#12c655] to-[#acff04] text-black">
-                      <Heart size={18} fill={isWishlisted ? "currentColor" : "none"} />
-                    </button>
+                
                     <button type="button" aria-label={`Preview ${product.name}`} onClick={() => openQuickView(product)}
                       className="grid size-10 cursor-pointer place-items-center rounded-full bg-gradient-to-tr from-[#12c655] to-[#acff04] text-black">
                       <Eye size={18} />
