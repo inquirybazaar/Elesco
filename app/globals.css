@@ -3,7 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --navbar-height: 74px; /* keep in step with headerHeight on ScrollRide */
+  --navbar-height: 74px; /* the part that stays while scrolling. Keep in step with headerHeight on ScrollRide */
+  --navbar-full: 117px; /* with the announcement bar, at the top of the page */
 }
 
 html {

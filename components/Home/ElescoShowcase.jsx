@@ -79,82 +79,231 @@ export default function ElescoShowcase() {
   }, { scope: root, dependencies: [activeIndex], revertOnUpdate: true });
 
   return (
-    <section ref={root} aria-label="Elesco scooter designs" className={`${archivo.className} overflow-hidden bg-[#131712] px-5 py-16 leading-normal text-white sm:px-8 sm:py-12`}>
-      <div className="mx-auto max-w-[1540px]">
-        <div data-stage className="relative h-[660px] overflow-hidden rounded-[28px] bg-[#04070a] sm:h-[580px] lg:h-[clamp(500px,42vw,440px)] lg:rounded-[40px]">
-          {/* Photos. Below the text on small screens, across the whole stage on large ones. */}
-          {features.map((item, index) => {
-            const isActive = activeIndex === index;
-            return (
-              <div
-                key={item.id}
-                aria-hidden={!isActive}
-                className={`absolute inset-x-0 bottom-[76px] h-[300px] overflow-hidden transition-opacity duration-700 motion-reduce:transition-none sm:h-[340px] lg:inset-0 lg:h-auto ${isActive ? "opacity-100" : "opacity-0"}`}
-              >
-                <Image
-                  unoptimized
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  loading="lazy"
-                  draggable={false}
-                  sizes="100vw"
-                  className={`object-cover object-[31%_center] transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:object-[17%_center] lg:object-center ${isActive ? "scale-100" : "scale-110"}`}
-                />
-              </div>
-            );
-          })}
+  <section
+    ref={root}
+    aria-label="Elesco scooter designs"
+    className={`${archivo.className} overflow-hidden bg-[#1B1B1B] pt-5 leading-normal text-white`}
+  >
+    {/* ====================================== */}
+    {/* MAIN BANNER */}
+    {/* ====================================== */}
 
-          {/* Green light behind the words, and a soft join between text and photo on small screens. */}
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_80%_40%_at_50%_0%,rgba(141,198,63,0.3),transparent)] lg:bg-[radial-gradient(ellipse_44%_90%_at_100%_40%,rgba(141,198,63,0.34),transparent)]" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-[280px] h-24 bg-[linear-gradient(transparent,#04070a_70%,transparent)] opacity-70 sm:bottom-[350px] lg:hidden" />
+    <div
+      data-stage
+      className="relative h-[450px] w-full overflow-hidden bg-[#080B0D] sm:h-[480px] "
+    >
+      {/* Background Images */}
 
-          {/* Words */}
-          <div className="absolute inset-x-6 top-8 grid sm:inset-x-10 sm:top-10 lg:left-[60.5%] lg:right-[2.5%] lg:top-1/2 lg:-translate-y-1/2">
-            {features.map((item, index) => {
-              const isActive = activeIndex === index;
-              return (
-                <div key={item.id} data-active={isActive ? "" : undefined} className={`col-start-1 row-start-1 self-center ${isActive ? "" : "invisible"}`}>
-                  <p className="m-0 text-lg font-bold text-[#8DC63F]">{item.subtitle}</p>
-                  <h2 className="m-0 mt-2 text-balance text-[clamp(42px,5.4vw,88px)] font-extrabold leading-[0.98] tracking-[-0.05em] [font-stretch:108%]">{item.heading}</h2>
-                  <p className="m-0 mt-4 max-w-[40ch] text-[17px] leading-relaxed text-neutral-200 lg:mt-5 lg:text-lg">{item.description}</p>
-                </div>
-              );
-            })}
+      {features.map((item, index) => {
+        const isActive = activeIndex === index;
+
+        return (
+          <div
+            key={item.id}
+            aria-hidden={!isActive}
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-[900ms] ease-in-out motion-reduce:transition-none ${
+              isActive ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              unoptimized
+              src={item.image}
+              alt={item.title}
+              fill
+              loading="eager"
+              draggable={false}
+              sizes="100vw"
+              className={`object-cover object-[38%_center] transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:object-center ${
+                isActive ? "scale-100" : "scale-[1.08]"
+              }`}
+            />
           </div>
+        );
+      })}
 
-          {/* Highlight */}
-          <div className="absolute bottom-5 left-5 right-5 flex lg:bottom-8 lg:left-8">
-            <p data-highlight className="m-0 flex min-h-12 items-center gap-2.5 rounded-full bg-[#8DC63F] py-1.5 pl-1.5 pr-5 text-[15px] font-bold leading-tight text-black sm:text-base">
-              <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-black text-[#8DC63F]"><Zap size={18} fill="currentColor" /></span>
-              {features[activeIndex].highlight}
-            </p>
-          </div>
+      {/* Desktop Dark Overlay */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{
+          background: `
+            linear-gradient(
+              90deg,
+              rgba(0,0,0,0.55) 0%,
+              rgba(0,0,0,0.28) 30%,
+              rgba(0,0,0,0.05) 65%,
+              rgba(0,0,0,0.20) 100%
+            )
+          `,
+        }}
+      />
+
+      {/* Mobile Dark Overlay */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/85 via-black/10 to-black/40 md:hidden"
+      />
+
+      {/* ====================================== */}
+      {/* BANNER CONTENT */}
+      {/* ====================================== */}
+
+      <div className="relative z-10 mx-auto h-full max-w-[1400px] ">
+        <div className="absolute right-5 top-8 w-[90%] max-w-[520px] text-right sm:right-10 md:right-[8%] md:top-[15%] lg:right-[10%]">
+
+  {/* Vertical White Line */}
+  <div className="relative grid border-r border-white/70 py-1 pr-3 md:pr-4">
+    {features.map((item, index) => {
+      const isActive = activeIndex === index;
+
+      return (
+        <div
+          key={item.id}
+          data-active={isActive ? "" : undefined}
+          aria-hidden={!isActive}
+          className={`col-start-1 row-start-1 self-start ${
+            isActive ? "visible" : "invisible"
+          }`}
+        >
+          {/* Subtitle */}
+          <p className="m-0 inline-block bg-gradient-to-r from-[#17C451] to-[#A2F500] bg-clip-text text-[13px] font-medium text-transparent md:text-[14px]">
+            {item.subtitle}
+          </p>
+
+          {/* Heading */}
+          <h2 className="m-0 mt-2 text-[32px] font-bold leading-[1.1] tracking-[-0.035em] text-white sm:text-[38px] lg:text-[clamp(40px,3vw,54px)]">
+            {item.heading}
+          </h2>
+
+          {/* Description */}
+          <p className="m-0 ml-auto mt-3 max-w-[480px] text-[13px] font-semibold leading-[1.6] text-white md:text-[15px] lg:text-[16px]">
+            {item.description}
+          </p>
         </div>
+      );
+    })}
+  </div>
+</div>
 
-        {/* Cards */}
-        <div data-cards role="group" aria-label="Explore Elesco scooters" className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4 lg:mt-5 lg:gap-5">
-          {features.map((item, index) => {
-            const isActive = activeIndex === index;
-            return (
-              <div key={item.id} data-card className="flex">
-                <button
-                  type="button"
-                  aria-pressed={isActive}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onFocus={() => setActiveIndex(index)}
-                  onClick={() => setActiveIndex(index)}
-                  className={`flex  w-full cursor-pointer flex-col rounded-[24px] border-0 p-5 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white  lg:rounded-[28px] md:p-5 ${isActive ? "bg-[#8DC63F] text-black" : "bg-[#222b1b] text-white"}`}
-                >
-                  <span aria-hidden="true" className={`text-[clamp(44px,4.6vw,62px)] font-extrabold leading-none tracking-[-0.06em] tabular-nums transition-colors duration-300 [font-stretch:108%] ${isActive ? "text-black" : "text-[#567539]"}`}>{item.id}</span>
-                  <span className="mt- pt-5 text-[19px] font-bold leading-tight tracking-[-0.02em] lg:text-2xl">{item.title}</span>
-                  <span className={`mt-1 text-[15px] leading-snug transition-colors duration-300 lg:text-base ${isActive ? "text-black" : "text-neutral-300"}`}>{item.subtitle}</span>
-                </button>
-              </div>
-            );
-          })}
+        {/* ====================================== */}
+        {/* BOTTOM RIGHT GREEN HIGHLIGHT */}
+        {/* ====================================== */}
+
+        <div className="absolute bottom-6 right-5 left-5 flex justify-end sm:right-10 sm:left-auto md:bottom-[9%] lg:right-[5%]">
+          <p
+            data-highlight
+            className="m-0 inline-flex min-h-[32px] items-center justify-center rounded-full px-5 py-2 text-center text-[12px] font-medium leading-tight text-black sm:px-8 md:px-11 md:text-[14px]"
+            style={{
+              background:
+                "linear-gradient(100deg, #12BC50 0%, #59E825 48%, #A8FA00 100%)",
+            }}
+          >
+            {features[activeIndex].highlight}*
+          </p>
         </div>
       </div>
-    </section>
-  );
+    </div>
+
+    {/* ====================================== */}
+    {/* LOWER FEATURE CARDS */}
+    {/* ====================================== */}
+
+    <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-0">
+      <div
+        data-cards
+        role="group"
+        aria-label="Explore Elesco scooters"
+        className="grid grid-cols-2 gap-0 md:grid-cols-4"
+      >
+        {features.map((item, index) => {
+          const isActive = activeIndex === index;
+
+          return (
+            <div
+              key={item.id}
+              data-card
+              className="relative flex"
+            >
+              <button
+                type="button"
+                aria-pressed={isActive}
+                onMouseEnter={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
+                className="group relative flex  w-full cursor-pointer flex-col items-start border-0 border-b border-l border-solid border-white/15 bg-[#1B1B1B] px-4 py-6 text-left outline-none transition-all duration-500 focus-visible:outline-2 focus-visible:outline-[#20C65A] md:border-b-0 md:px-5"
+              >
+                {/* ================================= */}
+                {/* ACTIVE GREEN BORDER */}
+                {/* ================================= */}
+
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -left-[1px] top-0 z-10 h-full w-[1.5px] origin-top bg-[#20CF59] transition-all duration-500 ease-in-out ${
+                    isActive
+                      ? "scale-y-100 opacity-100"
+                      : "scale-y-0 opacity-0"
+                  }`}
+                  style={{
+                    boxShadow: isActive
+                      ? `
+                        0 0 4px rgba(32,207,89,1),
+                        0 0 9px rgba(32,207,89,0.85),
+                        0 0 18px rgba(32,207,89,0.55),
+                        0 0 25px rgba(32,207,89,0.25)
+                      `
+                      : "none",
+                  }}
+                />
+
+                {/* Subtle Green Light */}
+
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-0 top-0 h-full w-[18px] bg-gradient-to-r from-[#20CF59]/10 to-transparent transition-opacity duration-500 ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+
+                {/* ================================= */}
+                {/* CARD TITLE */}
+                {/* ================================= */}
+
+                <span
+                  className={`relative z-10 text-[15px] font-bold leading-[1.3] tracking-[-0.015em] transition-colors duration-300 md:text-[16px] lg:text-[17px] ${
+                    isActive
+                      ? "text-[#20C65A]"
+                      : "text-white group-hover:text-[#20C65A]"
+                  }`}
+                >
+                  {item.title}
+                </span>
+
+                {/* ================================= */}
+                {/* CARD DESCRIPTION */}
+                {/* ================================= */}
+
+                <span className="relative z-10 mt-1.5 block max-w-[300px] text-[12px] font-normal leading-[1.7] text-[#E0E0E0] sm:text-[13px] lg:text-[14px]">
+                  {item.description}
+                </span>
+
+                {/* ================================= */}
+                {/* LARGE CARD NUMBER */}
+                {/* ================================= */}
+
+                <span
+                  aria-hidden="true"
+                  className="relative z-10 mt-auto block pt-5 text-[36px] font-bold leading-none tracking-[-0.04em] text-[#454545] tabular-nums transition-colors duration-500 md:text-[44px] lg:text-[48px]"
+                >
+                  {item.id}
+                </span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
 }

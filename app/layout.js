@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -33,7 +34,10 @@ export default async function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
+        {/* The navbar reads the address to mark the current page, which /products/[slug] only knows on request. */}
+        <Suspense fallback={<div className="h-[var(--navbar-full)] shrink-0 bg-[#090B09]" />}>
+          <Navbar />
+        </Suspense>
         {children}
         <Footer year={await getCurrentYear()} />
       </body>

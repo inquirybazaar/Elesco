@@ -9,11 +9,12 @@ import FAQSection from '@/components/Home/FAQSection'
 import WhyChooseUs from '@/components/Home/WhyChooseUs'
 import RideUpgrade from '@/components/Home/RideUpgrade'
 import ElescoShowcase from '@/components/Home/ElescoShowcase'
+import Hero2 from '@/components/Home/Hero2'
 
 export default function page() {
   return (
     <>
-    <Hero/>
+    <Hero2/>
     {/* Swiper reads the clock while it renders, so the slider has to load behind a fallback. */}
     <Suspense fallback={<div className="min-h-[1050px] bg-[#171717]" />}>
       <Products/>

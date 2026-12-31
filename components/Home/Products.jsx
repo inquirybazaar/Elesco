@@ -170,7 +170,7 @@ function ProductButtons({ product }) {
 // MAIN COMPONENT
 // ==========================================
 
-export default function ProductSlider() {
+export default function Products() {
   const swiperRef = useRef(null);
   const dialogRef = useRef(null);
 
@@ -306,166 +306,48 @@ export default function ProductSlider() {
               >
                 {/* PRODUCT CARD */}
 
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-white/[0.09] bg-[#222222] transition-all duration-500 hover:border-[#8DC63F]/60">
-
-                  {/* ========================= */}
-                  {/* PRODUCT IMAGE AREA */}
-                  {/* ========================= */}
-
-                  <div className="relative isolate aspect-[1/0.92] overflow-hidden bg-[#111111]">
-
-                    {/* Background Gradient */}
-
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#282828_0%,#161616_60%,#101010_100%)]" />
-
-                    {/* Green Hover Glow */}
-
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(141,198,63,0.20),transparent_70%)] opacity-30 transition-opacity duration-700 group-hover:opacity-100" />
-
-                    {/* Decorative Background Text */}
-
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-[13%] flex select-none justify-center overflow-hidden"
-                    >
-                      <span className="text-[clamp(70px,7.5vw,125px)] font-black leading-none tracking-[-0.065em] text-white/[0.035] transition-all duration-700 group-hover:scale-105 group-hover:text-[#8DC63F]/[0.07]">
-                        ELESCO
-                      </span>
-                    </div>
-
-                    {/* Decorative Circle */}
-
-                    <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[73%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.04] transition-all duration-700 group-hover:scale-110 group-hover:border-[#8DC63F]/15" />
-
-                    <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.035] transition-all duration-700 group-hover:scale-110 group-hover:border-[#8DC63F]/10" />
-
-                    {/* Electric Badge */}
-
-                    <div className="absolute left-5 top-5 z-20">
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#8DC63F]/30 bg-[#8DC63F]/10 px-3 py-1.5 text-[12px] font-semibold text-[#8DC63F] backdrop-blur-md">
-                        <Zap
-                          size={14}
-                          fill="currentColor"
-                          strokeWidth={1.5}
-                        />
-
-                        Electric
+                <article className="group relative h-full overflow-hidden bg-[#252525] text-left">
+                  <Link href={product.href} className="block text-white no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#24ed73]">
+                    <div className="relative aspect-square overflow-hidden bg-[radial-gradient(ellipse_at_45%_26%,#303030_0%,#101010_68%,#383838_100%)]">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        draggable={false}
+                        sizes="(min-width: 1520px) 440px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                        className="object-contain p-[6%] transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]"
+                      />
                       </div>
+                    <div className="px-[5.65%] pb-[25px] pt-[24px]">
+                      <h3 className="m-0 text-[17px] font-bold leading-6 tracking-[-0.02em] text-white">{product.name}</h3>
+                      <p className="m-0 mt-1 text-sm leading-[21px] text-[#cacaca]">{product.category}</p>
+                      <dl className="m-0 mt-[22px] flex items-center justify-between [container-type:inline-size]">
+                          {[["Battery", product.specs[2], "M6 15h11M2 24h12M9 33h8M31 10h9v10h5v8h-5v10H28M28 5 15 27h9l-4 16 14-23h-9z"], ["Range", product.specs[1], "M24 42C21 32 10 26 10 16a14 14 0 1 1 28 0c0 10-11 16-14 26ZM26 10l-6 9h8l-5 8M18 39c-10 6 21 9 12 0"], ["Top Speed", product.specs[0], "M7 37a20 20 0 1 1 34 0H7ZM10 26h4m20 0h4M24 12v4M14 16l3 3m7 10 10-12M27 30a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"]].map(([label, value, path]) => (
+                            <div key={label} className="grid grid-cols-[auto_auto] items-center gap-x-[1.8cqw]">
+                              <dt className="contents">
+                                <svg viewBox="0 0 48 48" aria-hidden="true" stroke="#21F778" fill="none"
+                                  strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"
+                                  className="row-span-2 w-[clamp(22px,10.8cqw,44px)]">
+                                  <path d={path} />
+                                </svg>
+                                <span className="whitespace-nowrap text-[clamp(10px,3.15cqw,13px)] leading-tight text-[#c9c9c9]">{label}</span>
+                              </dt>
+                              <dd className="m-0 whitespace-nowrap text-[clamp(11px,3.55cqw,15px)] font-bold leading-tight text-white">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
                     </div>
-
-                    {/* Hover Icons */}
-
-                    <div className="absolute right-5 top-5 z-20 flex flex-col gap-3">
-
-                      {/* Wishlist */}
-
-                      <button
-                        type="button"
-                        aria-label={`Add ${product.name} to wishlist`}
-                        aria-pressed={isWishlisted}
-                        onClick={() =>
-                          toggleWishlist(product.id)
-                        }
-                        className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:scale-110 ${
-                          isWishlisted
-                            ? "border-[#8DC63F] bg-[#8DC63F] text-black"
-                            : "border-white/10 bg-white/[0.08] text-white hover:border-[#8DC63F] hover:bg-[#8DC63F] hover:text-black"
-                        }`}
-                      >
-                        <Heart
-                          size={19}
-                          strokeWidth={1.7}
-                          fill={
-                            isWishlisted
-                              ? "currentColor"
-                              : "none"
-                          }
-                        />
-                      </button>
-
-                      {/* Quick View */}
-
-                      <button
-                        type="button"
-                        aria-label={`Quick view ${product.name}`}
-                        onClick={() =>
-                          openQuickView(product)
-                        }
-                        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-tr from-[#66B833] to-[#B4EA55] text-black transition-all duration-300 hover:scale-110 lg:translate-x-5 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:focus-visible:translate-x-0 lg:focus-visible:opacity-100"
-                      >
-                        <Eye
-                          size={20}
-                          strokeWidth={1.8}
-                        />
-                      </button>
-                    </div>
-
-                    {/* Ground Shadow */}
-
-                    <div className="pointer-events-none absolute bottom-[8%] left-1/2 h-[28px] w-[65%] -translate-x-1/2 rounded-[100%] bg-black/80 blur-xl transition-all duration-700 group-hover:w-[75%]" />
-
-                    {/* Scooter Image */}
-
-                  <div className="absolute inset-0 z-10">
-  <Image
-    src={product.image}
-    alt={`Elesco ${product.name} Electric Scooter`}
-    fill
-    draggable={false}
-    sizes="(max-width: 640px) 55vw, (max-width: 1024px) 28vw, 33vw"
-    className="object-contain p-6 pt-14 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.08] sm:p-12 sm:pt-16"
-  />
-</div>
-
-                    {/* Bottom Accent Line */}
-
-                    <div className="absolute bottom-0 left-1/2 z-20 h-[2px] w-0 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#8DC63F] to-transparent transition-all duration-700 group-hover:w-full" />
-                  </div>
-
-                  {/* ========================= */}
-                  {/* PRODUCT INFORMATION */}
-                  {/* ========================= */}
-
-                  <div className="flex flex-1 flex-col p-5 sm:p-5 ">
-
-                    {/* Product Name */}
-
-                    <div className="mb-6 md:mb-2 flex items-center justify-between gap-3">
-                      <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-[2px] text-[#8DC63F] sm:text-xs">
-                          {product.category}
-                        </span>
-
-                        <h3 className="mt-1.5 text-[25px] font-bold leading-tight tracking-[-0.025em] text-white transition-colors duration-300 group-hover:text-[#8DC63F] lg:text-[29px]">
-                          <Link href={product.href}>
-                            {product.name}
-                          </Link>
-                        </h3>
-                      </div>
-
-                      {/* Arrow Button */}
-
-                      <Link
-                        href={product.href}
-                        aria-label={`Explore ${product.name}`}
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-500 group-hover:-rotate-45 group-hover:border-[#8DC63F] group-hover:bg-[#8DC63F] group-hover:text-black"
-                      >
-                        <ArrowRight
-                          size={23}
-                          strokeWidth={1.8}
-                        />
-                      </Link>
-                    </div>
-
-                    {/* Specifications */}
-
-                    <ProductSpecs specs={product.specs} />
-
-                    {/* Buttons */}
-
-                    <div className="mt-auto">
-                      <ProductButtons product={product} />
-                    </div>
+                  </Link>
+                  <div className="absolute right-4 top-4 flex flex-col gap-2 transition-all duration-300 [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                    <button type="button" aria-pressed={isWishlisted} aria-label={`Favorite ${product.name}`}
+                      onClick={() => toggleWishlist(product.id)}
+                      className="grid size-10 cursor-pointer place-items-center rounded-full bg-gradient-to-tr from-[#12c655] to-[#acff04] text-black">
+                      <Heart size={18} fill={isWishlisted ? "currentColor" : "none"} />
+                    </button>
+                    <button type="button" aria-label={`Preview ${product.name}`} onClick={() => openQuickView(product)}
+                      className="grid size-10 cursor-pointer place-items-center rounded-full bg-gradient-to-tr from-[#12c655] to-[#acff04] text-black">
+                      <Eye size={18} />
+                    </button>
                   </div>
                 </article>
               </SwiperSlide>
