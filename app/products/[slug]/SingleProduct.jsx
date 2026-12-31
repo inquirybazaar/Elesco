@@ -8,6 +8,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight, BatteryCharging, Bike, Gauge, House, KeyRound } from 'lucide-react';
+import {  Route, IndianRupee } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -342,18 +343,87 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             </section>
 
             {/* Main figures */}
-            <section aria-label="Main figures" className={`${WRAP} pb-12 lg:pb-16`}>
-                <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-7 rounded-[28px] bg-[#8DC63F] p-7 text-black md:grid-cols-[1fr_1fr_1.5fr] lg:px-11 lg:py-10">
-                    {[[80, 'km/h', 'Top speed'], [140, 'km', 'Range in Eco mode'], [null, '10 to 15 paise', 'For each kilometre']].map(([number, unit, label]) => (
-                        <div key={label} className="flex flex-col-reverse justify-end max-md:last:col-span-2">
-                            <dt className="mt-1.5 text-base">{label}</dt>
-                            <dd className="m-0 whitespace-nowrap text-[clamp(30px,4.4vw,58px)] font-extrabold leading-none tracking-[-0.045em] tabular-nums [font-stretch:110%]">
-                                {number && <><span className="sr-only">{number}</span><span aria-hidden="true" data-count={number}>{number}</span> </>}{unit}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
-            </section>
+         <section
+  aria-label="Main figures"
+  className="bg-[#1B1B1B] py-12 sm:py-12"
+>
+  <div className={WRAP}>
+    <dl className="m-0 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ">
+      {[
+        {
+          icon: Gauge,
+          number: 80,
+          unit: "km/h",
+          label: "Top Speed",
+          description:
+            "Experience smooth acceleration and confident performance on every ride.",
+        },
+        {
+          icon: Route,
+          number: 140,
+          unit: "km",
+          label: "Range in Eco Mode",
+          description:
+            "Travel further on a single charge with efficient electric mobility.",
+        },
+        {
+          icon: IndianRupee,
+          number: null,
+          unit: "10 to 15 Paise",
+          label: "Per Kilometre",
+          description:
+            "Enjoy economical everyday commuting with lower running costs.",
+        },
+      ].map(({ icon: Icon, number, unit, label, description }) => (
+        <div
+          key={label}
+          className="group relative flex flex-col items-start overflow-hidden bg-[#252525] p-7 text-left transition-all duration-500 hover:-translate-y-1 hover:bg-[#292929] md:p-6"
+        >
+          {/* Feature Heading */}
+          <dt className="contents">
+
+            {/* Green Outline Icon */}
+            <span className="mb-6 inline-flex items-center justify-center text-[#69DB28] transition-all duration-500 group-hover:-translate-y-1 group-hover:scale-110 group-hover:text-[#20CF59] group-hover:drop-shadow-[0_0_12px_rgba(32,207,89,0.5)]">
+              <Icon
+                strokeWidth={1.3}
+                className="h-12 w-12 lg:h-[54px] lg:w-[54px]"
+              />
+            </span>
+
+            {/* Label */}
+            <span className="order-2 mt-2 text-[18px] font-semibold leading-tight text-white transition-colors duration-300 group-hover:text-[#62E824] ">
+              {label}
+            </span>
+          </dt>
+
+          {/* Specification Value */}
+          <dd className="order-1 m-0 text-[clamp(28px,2.8vw,42px)] font-bold leading-tight tracking-[-0.035em] text-white tabular-nums">
+            {number !== null && (
+              <>
+                <span className="sr-only">{number}</span>
+                <span aria-hidden="true" data-count={number}>
+                  {number}
+                </span>{" "}
+              </>
+            )}
+            {unit}
+          </dd>
+
+          {/* Description */}
+          <dd className="order-3 m-0 mt-4 max-w-[340px] text-[16px] font-normal leading-[1.7] text-[#B8B8B8] ]">
+            {description}
+          </dd>
+
+          {/* Bottom Green Hover Line */}
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-transform duration-500 group-hover:scale-x-100"
+          />
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
 
             {/* Ride modes: the buttons change the mode and the city speeds up or slows down. */}
             <section aria-labelledby="modes-title" style={{ '--header': `${headerHeight}px` }} className="flex h-[clamp(620px,calc(100svh-var(--header)),900px)] flex-col overflow-hidden">
