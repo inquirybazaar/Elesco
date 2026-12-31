@@ -143,30 +143,30 @@ export default function ScooterParts() {
       >
         <div data-ride className="absolute inset-0">
           <div data-rig className="absolute inset-0">
-            <span className="absolute h-[7%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(20,40,0,0.55),transparent)]" style={{ left: across(-60), width: percent((1130 / STAGE.width) * 100), top: down(700) }} />
+            <span className="absolute h-[7%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.85),rgba(0,0,0,0.4)_60%,transparent)] shadow-[0_0_60px_8px_rgba(25,255,102,0.2)]" style={{ left: across(-60), width: percent((1130 / STAGE.width) * 100), top: down(700) }} />
             {PARTS.map(({ at, kind }) => (
               <div key={at.join()} data-part data-kind={kind} className={`absolute bg-no-repeat will-change-transform ${kind === 'spin' || kind === 'battery' ? 'opacity-0' : ''}`} style={partStyle(at)} />
             ))}
             <svg viewBox={`${STAGE.left} ${STAGE.top} ${STAGE.width} ${STAGE.height}`} className="absolute inset-0 size-full overflow-visible">
               {NAMES.map(({ name, label, spot }) => (
                 <g key={name} data-line className="opacity-0">
-                  <line x1={label[0]} y1={label[1]} x2={spot[0]} y2={spot[1]} stroke="#000" strokeWidth="3" />
-                  <circle cx={spot[0]} cy={spot[1]} r="9" fill="#34cf3a" stroke="#000" strokeWidth="4" />
+                  <line x1={label[0]} y1={label[1]} x2={spot[0]} y2={spot[1]} stroke="#19FF66" strokeOpacity="0.7" strokeWidth="3" />
+                  <circle cx={spot[0]} cy={spot[1]} r="9" fill="#19FF66" stroke="#050805" strokeWidth="4" />
                 </g>
               ))}
             </svg>
             {NAMES.map(({ name, label }) => (
               <span key={name} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: across(label[0]), top: down(label[1]) }}>
-                <span data-name className="block whitespace-nowrap rounded-full bg-black px-2 py-0.5 text-[11px] font-bold leading-[1.5] text-[#c5e59a] opacity-0 sm:px-3.5 sm:py-1.5 sm:text-[15px] sm:leading-tight">{name}</span>
+                <span data-name className="block whitespace-nowrap rounded-full border border-solid border-[#19FF66]/40 bg-[#09150D] px-2 py-0.5 text-[11px] font-bold leading-[1.5] text-[#19FF66] opacity-0 sm:px-3.5 sm:py-1.5 sm:text-[15px] sm:leading-tight">{name}</span>
               </span>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="mt-3 flex min-h-11 items-center justify-between gap-4 text-[15px]">
+      <div className="mt-3 flex min-h-11 items-center justify-between gap-4 text-[15px] text-neutral-300">
         <span>G Classic. Battery drawn for illustration.</span>
-        <button type="button" onClick={toggle} className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-solid border-black bg-transparent px-4 text-[15px] font-bold text-black transition-colors hover:bg-black hover:text-[#8DC63F] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-black motion-reduce:hidden">
+        <button type="button" onClick={toggle} className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-solid border-[#19FF66]/60 bg-transparent px-4 text-[15px] font-bold text-[#19FF66] transition-colors hover:bg-[#19FF66] hover:text-black focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white motion-reduce:hidden">
           {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
           {paused ? 'Play' : 'Pause'}<span className="sr-only"> the scooter animation</span>
         </button>

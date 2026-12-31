@@ -19,7 +19,7 @@ const THINGS = [
   { title: 'Help after you buy', text: 'We are still here once you ride away. Send us a message when something needs a look.', action: 'Get help', message: 'Hello Elesco, I own one of your scooters and need some help.', Icon: Headset },
 ];
 
-/** Four things that set Elesco apart, as cards inside a deep green panel. */
+/** Four things that set Elesco apart, as cards inside a dark green panel. */
 export default function AboutUnique({ whatsappNumber = '919910426104' }) {
   const root = useRef(null);
 
@@ -34,13 +34,13 @@ export default function AboutUnique({ whatsappNumber = '919910426104' }) {
   }, { scope: root });
 
   return (
-    <section ref={root} aria-labelledby="unique-title" className="bg-[#090B09] px-3 pb-16 text-white sm:px-5 lg:pb-12">
-      <div className="mx-auto max-w-[1360px] rounded-[28px] bg-[#263a17] px-4 py-14 sm:px-8 lg:rounded-[40px] lg:px-14 lg:py-20">
+    <section ref={root} aria-labelledby="unique-title" className="bg-[#050805] px-3 pb-16 text-white sm:px-5 lg:pb-12">
+      <div className="mx-auto max-w-[1360px] rounded-[28px] border border-solid border-[#19FF66]/20 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(25,255,102,0.16),transparent),linear-gradient(135deg,#102219_0%,#0D1710_100%)] px-4 py-14 sm:px-8 lg:rounded-[40px] lg:px-14 lg:py-20">
         <h2 id="unique-title" className="m-0 text-center text-[clamp(34px,5vw,66px)] leading-[1.04] tracking-[-0.04em]">
           <span className="block overflow-hidden pb-[0.12em]"><span data-line className="block font-normal">The things</span></span>{' '}
-          <span className="-mt-[0.12em] block overflow-hidden pb-[0.14em]"><span data-line className="block font-extrabold text-[#8DC63F] [font-stretch:108%]">that make us different</span></span>
+          <span className="-mt-[0.12em] block overflow-hidden pb-[0.14em]"><span data-line className="mx-auto block w-fit px-[0.05em] font-extrabold bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent [font-stretch:108%]">that make us different</span></span>
         </h2>
-        <p data-lead className="mx-auto mb-0 mt-4 max-w-[48ch] text-balance text-center text-lg leading-relaxed text-[#e3f1cc]">
+        <p data-lead className="mx-auto mb-0 mt-4 max-w-[48ch] text-balance text-center text-lg leading-relaxed text-neutral-300">
           Buying your first electric scooter should feel easy. Here is how we help, before and after.
         </p>
 
@@ -50,14 +50,14 @@ export default function AboutUnique({ whatsappNumber = '919910426104' }) {
               <Link
                 href={href ?? whatsapp(whatsappNumber, message)}
                 {...(href ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                className="group flex h-full flex-col rounded-[28px] bg-[#0e140a] p-6 text-white no-underline transition-colors duration-300 hover:bg-[#8DC63F] hover:text-black focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white lg:p-7 xl:min-h-[360px]"
+                className="group flex h-full flex-col relative isolate overflow-hidden rounded-[28px] border border-solid border-[#19FF66]/15 bg-[#070d09] p-6 text-white no-underline transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] before:opacity-0 before:transition-opacity before:duration-300 hover:text-black hover:before:opacity-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white lg:p-7 xl:min-h-[360px]"
               >
-                <span data-icon aria-hidden="true" className="flex size-14 items-center justify-center self-start rounded-2xl bg-[#8DC63F] text-black transition-colors duration-300 group-hover:bg-black group-hover:text-[#8DC63F]">
+                <span data-icon aria-hidden="true" className="flex size-14 items-center justify-center self-start rounded-2xl bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black transition-colors duration-300 group-hover:bg-none group-hover:bg-black group-hover:text-[#19FF66]">
                   <Icon size={28} />
                 </span>
                 <strong className="mt-5 text-balance text-[23px] font-bold leading-[1.15] tracking-[-0.02em]">{title}</strong>
                 <span className="mb-6 mt-3 text-base leading-relaxed text-neutral-300 transition-colors duration-300 group-hover:text-black xl:mt-auto xl:pt-6">{text}</span>
-                <span className="mt-auto flex items-center gap-2 text-base font-bold text-[#8DC63F] transition-colors duration-300 group-hover:text-black xl:mt-0">
+                <span className="mt-auto flex items-center gap-2 text-base font-bold text-[#19FF66] transition-colors duration-300 group-hover:text-black xl:mt-0">
                   {action}
                   <ArrowRight size={19} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none" />
                 </span>

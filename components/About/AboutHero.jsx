@@ -28,14 +28,15 @@ export default function AboutHero() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="top" aria-labelledby="hero-title" className="overflow-hidden bg-[#8DC63F] text-black">
+    <section ref={root} id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_45%_60%_at_72%_55%,rgba(25,255,102,0.24)_0%,rgba(98,232,36,0.09)_50%,transparent_100%),radial-gradient(ellipse_at_bottom_left,rgba(25,255,102,0.08)_0%,transparent_45%)]" />
       <div className="mx-auto grid max-w-[1400px] items-center gap-x-10 gap-y-8 px-5 pb-10 pt-12 sm:px-8 lg:min-h-[calc(100svh-var(--navbar-height))] lg:grid-cols-[1fr_1.25fr] lg:px-12 lg:py-10">
       <div data-enter className={`relative z-10 ${ENTERS}`}>
   {/* Eyebrow */}
   <div data-rise className="mb-6 flex items-center gap-3">
-    <span className="h-[2px] w-10 bg-[#8DC63F]" />
+    <span className="h-[2px] w-10 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)]" />
 
-    <p className="m-0 text-xs font-bold uppercase tracking-[0.24em] text-[#8DC63F] md:text-sm">
+    <p className="m-0 text-xs font-bold uppercase tracking-[0.24em] bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent md:text-sm">
       About Elesco
     </p>
   </div>
@@ -52,7 +53,7 @@ export default function AboutHero() {
       },
       {
         text: "every part",
-        style: "text-[#000]",
+        style: "w-fit pr-[0.06em] bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent",
       },
       {
         text: "of your ride.",
@@ -74,7 +75,7 @@ export default function AboutHero() {
   {/* Description */}
   <div
     data-rise
-    className="relative mt-8 max-w-[460px] border-l-2 border-[#8DC63F]/60 pl-5"
+    className="relative mt-8 max-w-[460px] border-l-2 border-[#19FF66]/60 pl-5"
   >
     <p className="m-0 text-[16px] font-normal  text-neutral-300 md:text-[18px]">
       We design and build our own electric scooters in Delhi.
@@ -90,13 +91,13 @@ export default function AboutHero() {
   <div data-rise className="mt-9 flex flex-wrap items-center gap-5">
     <Link
       href="/products"
-      className="group inline-flex min-h-[58px] items-center gap-5 rounded-full bg-[#8DC63F] py-1.5 pl-7 pr-1.5 text-base font-bold text-black no-underline transition-all duration-300 hover:bg-[#a3dc55] hover:shadow-[0_8px_30px_rgba(141,198,63,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8DC63F]"
+      className="group inline-flex min-h-[58px] items-center gap-5 rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] py-1.5 pl-7 pr-1.5 text-base font-bold text-black no-underline transition-all duration-300 hover:brightness-110 hover:shadow-[0_8px_30px_rgba(25,255,102,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#19FF66]"
     >
       Find your scooter
 
       <span
         aria-hidden="true"
-        className="flex size-11 items-center justify-center rounded-full bg-black text-[#8DC63F] transition-transform duration-300 group-hover:-rotate-45"
+        className="flex size-11 items-center justify-center rounded-full bg-black text-[#19FF66] transition-transform duration-300 group-hover:-rotate-45"
       >
         <ArrowRight size={21} strokeWidth={2.2} />
       </span>
@@ -113,7 +114,7 @@ export default function AboutHero() {
         2007
       </p>
 
-      <p className="mb-0 mt-2 text-sm text-black">
+      <p className="mb-0 mt-2 text-sm text-neutral-400">
         Established
       </p>
     </div>
@@ -123,10 +124,10 @@ export default function AboutHero() {
     <div>
       <p className="m-0 text-[24px] font-extrabold leading-none tracking-tight text-white md:text-[30px]">
         2.5 Lakh
-        <span className="text-[#8DC63F]">+</span>
+        <span className="text-[#19FF66]">+</span>
       </p>
 
-      <p className="mb-0 mt-2 text-sm text-black">
+      <p className="mb-0 mt-2 text-sm text-neutral-400">
         Vehicles manufactured
       </p>
     </div>

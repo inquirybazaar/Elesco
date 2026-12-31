@@ -107,7 +107,7 @@ const strip = (width, height, shapes) => ({
     left: -width,
     right: -width,
 });
-const SKYLINE = strip(1200, 260, `<g fill="#20261a">
+const SKYLINE = strip(1200, 260, `<g fill="#12241a">
   <path d="M60 260 66 90h4l2-34h8l2 34h4l6 170ZM62 128h28v7H62ZM60 176h32v7H60Z"/>
   <path d="M150 260V150h64v110ZM222 260V120h52v140Z"/>
   <path d="M330 260v-74h14c2-44 26-62 52-66v-14h4v14c26 4 50 22 52 66h14v74Z"/>
@@ -116,8 +116,8 @@ const SKYLINE = strip(1200, 260, `<g fill="#20261a">
   <path d="M850 260V176h70v84ZM926 260v-108h44v108Z"/>
   <path d="M1010 260v-60h20c4-34 24-48 44-50v-12h4v12c20 2 40 16 44 50h20v60ZM1000 260V130h7v130ZM1145 260V130h7v130Z"/>
 </g>`);
-const METRO = strip(640, 150, `<g fill="#303a26"><path d="M0 34h640v15H0Z"/><path d="M86 49h50l-12 16v85H98V65ZM406 49h50l-12 16v85h-26V65Z"/></g>
-<g fill="#3d4b2e"><circle cx="230" cy="98" r="27"/><circle cx="262" cy="110" r="20"/><path d="M228 110h5v40h-5ZM260 118h4v32h-4Z"/><circle cx="560" cy="100" r="25"/><path d="M558 110h5v40h-5Z"/></g>`);
+const METRO = strip(640, 150, `<g fill="#1b3626"><path d="M0 34h640v15H0Z"/><path d="M86 49h50l-12 16v85H98V65ZM406 49h50l-12 16v85h-26V65Z"/></g>
+<g fill="#24502f"><circle cx="230" cy="98" r="27"/><circle cx="262" cy="110" r="20"/><path d="M228 110h5v40h-5ZM260 118h4v32h-4Z"/><circle cx="560" cy="100" r="25"/><path d="M558 110h5v40h-5Z"/></g>`);
 const ROAD = strip(144, 6, '<path fill="#fff" d="M0 0h72v6H0Z"/>');
 
 const WRAP = 'mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12';
@@ -210,7 +210,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                 now += (speed.current - now) * Math.min(1, delta / 350);
                 distance += (now * delta) / 1000;
                 layers.forEach(({ element, depth, width }) => { element.style.transform = `translate3d(${(distance * depth) % width}px,0,0)`; });
-                wheel.style.transform = `rotate(${-distance * 0.6}deg)`;
+                if (wheel) wheel.style.transform = `rotate(${-distance * 0.6}deg)`;
                 streaks.style.opacity = Math.max(0, (now - 560) / 440);
             };
             gsap.ticker.add(drive);
@@ -256,7 +256,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
     const pan = (at) => Math.max(-(zoom - 1) * 50, Math.min((zoom - 1) * 50, (50 - at) * zoom));
 
     return (
-        <main ref={root} className={`${archivo.className} overflow-x-clip bg-[#0d110b] leading-normal text-white`}>
+        <main ref={root} className={`${archivo.className} overflow-x-clip bg-[#050805] leading-normal text-white`}>
             {/* Choose and buy */}
             <section aria-labelledby="product-title" className={`${WRAP} pb-12 pt-5 lg:pb-16`}>
                 <nav aria-label="Breadcrumb" className="text-[15px]">
@@ -270,10 +270,10 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                 </nav>
 
                 <div data-enter className={`mt-3 grid items-center gap-x-14 gap-y-8 lg:grid-cols-2 ${ENTERS}`}>
-                    <div data-photo className="relative aspect-square w-full overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_50%_52%,#8DC63F_0_33%,#22301a_33.3%)] max-lg:aspect-[5/4] lg:max-w-[calc(100svh-140px)] lg:rounded-[40px]">
+                    <div data-photo className="relative aspect-square w-full overflow-hidden rounded-[28px] border border-solid border-[#19FF66]/20 bg-[radial-gradient(circle_at_50%_52%,rgba(25,255,102,0.42)_0%,rgba(98,232,36,0.14)_40%,transparent_68%),linear-gradient(145deg,#14241A_0%,#0D1710_100%)] max-lg:aspect-[5/4] lg:max-w-[calc(100svh-140px)] lg:rounded-[40px]">
                         <span aria-hidden="true" className="absolute inset-x-[14%] bottom-[13%] h-[7%] rounded-[50%]  max-lg:bottom-[6%]" />
                         {COLOURS.map(({ name, photo }) => photo && (
-                            <Image  unoptimized key={name} src={photo} alt={photo === shown.photo ? `Elesco G Classic in ${name.toLowerCase()}` : ''} aria-hidden={photo !== shown.photo} fill sizes="(max-width: 1023px) 92vw, 680px" loading="eager" className={`object-contain p-[5%] bg-[radial-gradient(circle_at_50%_52%,#8DC63F_0_33%,#292929_33.3%,#1C1C1C_65%,#101010_100%)] transition-opacity duration-500 motion-reduce:transition-none ${photo === shown.photo ? '' : 'opacity-0'}`} />
+                            <Image  unoptimized key={name} src={photo} alt={photo === shown.photo ? `Elesco G Classic in ${name.toLowerCase()}` : ''} aria-hidden={photo !== shown.photo} fill sizes="(max-width: 1023px) 92vw, 680px" loading="eager" className={`object-contain p-[5%] transition-opacity duration-500 motion-reduce:transition-none ${photo === shown.photo ? '' : 'opacity-0'}`} />
                         ))}
                         {shown.name !== COLOURS[colour].name && <p className="absolute inset-x-4 top-4 m-0 text-center text-base font-bold lg:top-6">Photo shows {shown.name.toLowerCase()}</p>}
                     </div>
@@ -303,7 +303,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
       className="group flex flex-col items-center justify-start gap-3 px-1 text-center sm:px-3"
     >
       {/* Gradient Icon Background */}
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:brightness-110 sm:h-14 sm:w-14">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:brightness-110 sm:h-14 sm:w-14">
         <Icon
           strokeWidth={1.6}
           className="h-6 w-6 text-black transition-transform duration-300 group-hover:scale-110 sm:h-7 sm:w-7"
@@ -311,7 +311,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
       </div>
 
       {/* Feature Title */}
-      <h3 className="m-0 text-[12px] font-semibold leading-[1.4] text-white transition-colors duration-300 group-hover:text-[#62E824] sm:text-[15px]">
+      <h3 className="m-0 text-[12px] font-semibold leading-[1.4] text-white transition-colors duration-300 group-hover:text-[#19FF66] sm:text-[15px]">
         {title}
       </h3>
     </div>
@@ -335,14 +335,14 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                                 href={whatsapp}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`${BUTTON}  text-black bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-all duration-300 hover:brightness-110 max-sm:w-full ${ON_DARK}`}
+                                className={`${BUTTON}  text-black bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] transition-all duration-300 hover:brightness-110 max-sm:w-full ${ON_DARK}`}
                             >
                                 {PRICE ? "Book on WhatsApp" : "Get price on WhatsApp"}
                             </a>
 
                             <a
                                 href={`tel:${phone.replace(/\s/g, "")}`}
-                                className={`${BUTTON} border-2 border-solid border-[#8DC63F] text-white hover:bg-[#263a17] max-sm:w-full ${ON_DARK}`}
+                                className={`${BUTTON} border-2 border-solid border-[#19FF66]/60 text-[#19FF66] hover:border-[#19FF66] hover:bg-[#19FF66] hover:text-black max-sm:w-full ${ON_DARK}`}
                             >
                                 Call us
                             </a>
@@ -354,7 +354,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             {/* Main figures */}
          <section
   aria-label="Main figures"
-  className="bg-[#1B1B1B] py-12 sm:py-12"
+  className="bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] py-12 sm:py-12"
 >
   <div className={WRAP}>
     <dl className="m-0 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ">
@@ -386,13 +386,13 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
       ].map(({ icon: Icon, number, unit, label, description }) => (
         <div
           key={label}
-          className="group relative flex flex-col items-start overflow-hidden bg-[#252525] p-7 text-left transition-all duration-500 hover:-translate-y-1 hover:bg-[#292929] md:p-6"
+          className="group relative flex flex-col items-start overflow-hidden border border-solid border-[#19FF66]/15 bg-[linear-gradient(145deg,#14241A_0%,#0D1710_100%)] p-7 text-left transition-all duration-500 hover:-translate-y-1 hover:border-[#19FF66]/50 md:p-6"
         >
           {/* Feature Heading */}
           <dt className="contents">
 
             {/* Green Outline Icon */}
-            <span className="mb-6 inline-flex items-center justify-center text-[#69DB28] transition-all duration-500 group-hover:-translate-y-1 group-hover:scale-110 group-hover:text-[#20CF59] group-hover:drop-shadow-[0_0_12px_rgba(32,207,89,0.5)]">
+            <span className="mb-6 inline-flex items-center justify-center text-[#19FF66] transition-all duration-500 group-hover:-translate-y-1 group-hover:scale-110 group-hover:text-[#19FF66] group-hover:drop-shadow-[0_0_12px_rgba(25,255,102,0.5)]">
               <Icon
                 strokeWidth={1.3}
                 className="h-12 w-12 lg:h-[54px] lg:w-[54px]"
@@ -400,7 +400,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             </span>
 
             {/* Label */}
-            <span className="order-2 mt-2 text-[18px] font-semibold leading-tight text-white transition-colors duration-300 group-hover:text-[#62E824] ">
+            <span className="order-2 mt-2 text-[18px] font-semibold leading-tight text-white transition-colors duration-300 group-hover:text-[#19FF66] ">
               {label}
             </span>
           </dt>
@@ -426,7 +426,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
           {/* Bottom Green Hover Line */}
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-transform duration-500 group-hover:scale-x-100"
+            className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] transition-transform duration-500 group-hover:scale-x-100"
           />
         </div>
       ))}
@@ -435,24 +435,24 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 </section>
 
             {/* Ride modes: the buttons change the mode and the city speeds up or slows down. */}
-            <section aria-labelledby="modes-title" style={{ '--header': `${headerHeight}px` }} className="flex h-[clamp(620px,calc(100svh-var(--header)),900px)] flex-col overflow-hidden">
+            <section aria-labelledby="modes-title" style={{ '--header': `${headerHeight}px` }} className="bg-[radial-gradient(ellipse_55%_50%_at_50%_72%,rgba(25,255,102,0.2),transparent)] flex h-[clamp(620px,calc(100svh-var(--header)),900px)] flex-col overflow-hidden">
                 <div className={`${WRAP} grid w-full shrink-0 gap-x-14 gap-y-5 pt-10 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:pt-14`}>
                     <div>
                         <h2 id="modes-title" className={HEADING}>Pick a mode and&nbsp;watch it go</h2>
                         <div role="group" aria-label="Ride mode" className="mt-6 flex flex-wrap gap-1 sm:gap-2">
                             {MODES.map(({ name }, i) => (
-                                <button key={name} type="button" aria-pressed={i === mode} onClick={() => setMode(i)} className={`min-h-12 cursor-pointer rounded-full border-2 border-solid px-3 text-[15px] font-bold transition-colors sm:px-4 sm:text-base xl:px-5 ${i === mode ? 'border-[#8DC63F] bg-[#8DC63F] text-black' : 'border-transparent bg-[#263a17] text-white hover:border-[#8DC63F]'} ${ON_DARK}`}>{name}</button>
+                                <button key={name} type="button" aria-pressed={i === mode} onClick={() => setMode(i)} className={`min-h-12 cursor-pointer rounded-full border-2 border-solid px-3 text-[15px] font-bold transition-colors sm:px-4 sm:text-base xl:px-5 ${i === mode ? 'border-transparent [background-origin:border-box] bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black' : 'border-[#19FF66]/20 bg-[#0D1710] text-white hover:border-[#19FF66]'} ${ON_DARK}`}>{name}</button>
                             ))}
                         </div>
                     </div>
-                    <p className="m-0 min-h-[3.2em] max-w-[34ch] text-xl leading-relaxed text-neutral-200"><strong className="text-[#8DC63F]">{MODES[mode].name}.</strong> {MODES[mode].text}</p>
+                    <p className="m-0 min-h-[3.2em] max-w-[34ch] text-xl leading-relaxed text-neutral-200"><strong className="text-[#19FF66]">{MODES[mode].name}.</strong> {MODES[mode].text}</p>
                 </div>
 
                 <div data-scene className="relative mt-4 min-h-0 flex-1 overflow-hidden [container-type:size]">
                     <div data-skyline aria-hidden="true" style={SKYLINE} className="absolute bottom-[72px] h-[260px] bg-bottom bg-repeat-x" />
                     <div data-metro aria-hidden="true" style={METRO} className="absolute bottom-[72px] h-[150px] bg-bottom bg-repeat-x" />
                     <div data-streaks aria-hidden="true" className="absolute inset-0 opacity-0">
-                        {[[12, 30, 26], [58, 44, 34], [30, 58, 20], [72, 66, 24]].map(([left, top, width]) => <span key={left} style={{ left: `${left}%`, top: `${top}%`, width: `${width}%` }} className="absolute h-[3px] rounded-full bg-[linear-gradient(90deg,transparent,#8DC63F)]" />)}
+                        {[[12, 30, 26], [58, 44, 34], [30, 58, 20], [72, 66, 24]].map(([left, top, width]) => <span key={left} style={{ left: `${left}%`, top: `${top}%`, width: `${width}%` }} className="absolute h-[3px] rounded-full bg-[linear-gradient(90deg,transparent,#19FF66)]" />)}
                     </div>
                     <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[72px] bg-black">
                         <div data-road style={ROAD} className="absolute top-[44px] h-1.5 bg-repeat-x" />
@@ -469,22 +469,22 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             </section>
 
             {/* Closer look: scrolling zooms from part to part. */}
-            <section data-pin aria-labelledby="parts-title" style={{ '--header': `${headerHeight}px` }} className="flex min-h-[calc(100svh-var(--header))] items-center bg-[#131712] py-8">
+            <section data-pin aria-labelledby="parts-title" style={{ '--header': `${headerHeight}px` }} className="flex min-h-[calc(100svh-var(--header))] items-center bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] py-8">
                 <div className={`${WRAP} grid w-full items-center gap-x-14 gap-y-4 lg:grid-cols-2`}>
                     <h2 id="parts-title" className={`${HEADING} lg:self-end`}>Take a closer look</h2>
-                    <div className="relative mx-auto aspect-square w-[min(100%,40svh)] min-w-[230px] overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_50%_50%,#33471f,#1a2115_70%)] lg:col-start-2 lg:rounded-[40px] lg:row-span-2 lg:row-start-1 lg:w-[min(100%,calc(100svh-var(--header)-96px))]">
+                    <div className="relative mx-auto aspect-square w-[min(100%,40svh)] min-w-[230px] overflow-hidden rounded-[28px] border border-solid border-[#19FF66]/20 bg-[radial-gradient(circle_at_50%_50%,rgba(25,255,102,0.34),rgba(25,255,102,0.05)_70%),linear-gradient(145deg,#14241A_0%,#0D1710_100%)] lg:col-start-2 lg:rounded-[40px] lg:row-span-2 lg:row-start-1 lg:w-[min(100%,calc(100svh-var(--header)-96px))]">
                         <div style={{ transform: `translate(${pan(x)}%,${pan(y)}%) scale(${zoom})` }} className="absolute inset-0 transition-transform duration-700 ease-out motion-reduce:transition-none">
                             <Image unoptimized src="/story/g-classic.webp" alt="White and orange Elesco G Classic with its main parts numbered" fill sizes="(max-width: 1023px) 80vw, 1000px" className="object-contain p-[5%]" />
                             {PARTS.map(({ name, at }, i) => (
-                                <span key={name} aria-hidden="true" style={{ left: `${at[0]}%`, top: `${at[1]}%`, transform: `translate(-50%,-50%) scale(${(i === part ? 1.25 : 1) / zoom})` }} className={`absolute flex size-9 items-center justify-center rounded-full border-2 border-solid border-white text-base font-bold transition-[transform,background-color,color] duration-700 motion-reduce:transition-none ${i === part ? 'bg-[#8DC63F] text-black' : 'bg-[#33471f] text-white'}`}>{i + 1}</span>
+                                <span key={name} aria-hidden="true" style={{ left: `${at[0]}%`, top: `${at[1]}%`, transform: `translate(-50%,-50%) scale(${(i === part ? 1.25 : 1) / zoom})` }} className={`absolute flex size-9 items-center justify-center rounded-full border-2 border-solid border-white text-base font-bold transition-[transform,background-color,color] duration-700 motion-reduce:transition-none ${i === part ? 'bg-[#19FF66] text-black' : 'bg-[#14532b] text-white'}`}>{i + 1}</span>
                             ))}
                         </div>
                     </div>
                     <ol className="m-0 list-none p-0 lg:self-start">
                         {PARTS.map(({ name, text }, i) => (
-                            <li key={name} className="border-0 border-t border-solid border-[#3b4a30] first:border-t-0">
-                                <button type="button" aria-pressed={i === part} onClick={() => showPart(i)} className={`flex w-full cursor-pointer gap-4 rounded-2xl border-0 px-3 py-2.5 text-left text-white transition-colors lg:px-4 lg:py-4 ${i === part ? 'bg-[#263a17]' : 'bg-transparent hover:bg-[#1f271a]'} ${ON_DARK}`}>
-                                    <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[15px] font-bold transition-colors ${i === part ? 'bg-[#8DC63F] text-black' : 'bg-[#33471f] text-white'}`}>{i + 1}</span>
+                            <li key={name} className="border-0 border-t border-solid border-[#19FF66]/15 first:border-t-0">
+                                <button type="button" aria-pressed={i === part} onClick={() => showPart(i)} className={`flex w-full cursor-pointer gap-4 rounded-2xl border-0 px-3 py-2.5 text-left text-white transition-colors lg:px-4 lg:py-4 ${i === part ? 'bg-[#102F1C]' : 'bg-transparent hover:bg-[#0D1F14]'} ${ON_DARK}`}>
+                                    <span aria-hidden="true" className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[15px] font-bold transition-colors ${i === part ? 'bg-[#19FF66] text-black' : 'bg-[#14532b] text-white'}`}>{i + 1}</span>
                                     <span>
                                         <span className="block text-[17px] font-bold leading-7 lg:text-lg lg:leading-7">{name}</span>
                                         <span className={`text-base leading-snug text-neutral-300 lg:block ${i === part ? 'block' : 'hidden'}`}>{text}</span>
@@ -496,30 +496,61 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                 </div>
             </section>
 
-            {/* Charging: the battery fills with the scroll. */}
-            <section aria-labelledby="charge-title" className={`${WRAP} pt-16 lg:pt-24`}>
-                <div className="rounded-[28px] bg-[#8DC63F] px-6 py-10 text-black sm:px-10 lg:rounded-[40px] lg:p-16">
-                    <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-[1.2fr_1fr]">
-                        <h2 id="charge-title" className={`${HEADING} max-w-[12em]`}>Charge at home while you get on with your day</h2>
-                        <p className="m-0 max-w-[44ch] text-lg leading-relaxed">Four hours on charge takes the battery to between 70 and 80%. It works with graphene and lead-acid batteries.</p>
-                    </div>
-                    <div data-battery aria-hidden="true" className="mt-10 flex items-center gap-2 lg:mt-12">
-                        <div className="relative h-[clamp(96px,14vw,184px)] flex-1 rounded-2xl border-[6px] border-solid border-black p-2 lg:rounded-[22px]">
-                            <div data-charge className="h-full w-3/4 origin-left rounded-lg bg-black" />
-                        </div>
-                        <span className="h-14 w-3 rounded-r-lg bg-black lg:h-20 lg:w-4" />
-                    </div>
-                    <div className="mt-4 flex w-[78%] justify-between gap-4 text-base font-bold sm:text-lg">
-                        <span className="whitespace-nowrap">Plugged in</span>
-                        <span data-charged className="text-right">70 to 80% after 4 hours</span>
-                    </div>
-                </div>
-            </section>
+         {/* Charging: the battery fills with the scroll. */}
+<section
+  aria-labelledby="charge-title"
+  className={`${WRAP} pt-16 lg:pt-24`}
+>
+  <div className="rounded-[28px] bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-6 py-10 text-black sm:px-10 lg:rounded-[40px] lg:p-16">
+    
+    <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-[1.2fr_1fr]">
+      <h2
+        id="charge-title"
+        className={`${HEADING} max-w-[12em]`}
+      >
+        Charge at home while you get on with your day
+      </h2>
+
+      <p className="m-0 max-w-[44ch] text-lg leading-relaxed">
+        Four hours on charge takes the battery to between 70 and 80%.
+        It works with graphene and lead-acid batteries.
+      </p>
+    </div>
+
+    {/* Battery Animation */}
+    <div
+      data-battery
+      aria-hidden="true"
+      className="mt-10 flex items-center gap-2 lg:mt-12"
+    >
+      <div className="relative h-[clamp(96px,14vw,184px)] flex-1 rounded-2xl border-[6px] border-solid border-black p-2 lg:rounded-[22px]">
+        <div
+          data-charge
+          className="h-full w-3/4 origin-left rounded-lg bg-black"
+        />
+      </div>
+
+      <span className="h-14 w-3 rounded-r-lg bg-black lg:h-20 lg:w-4" />
+    </div>
+
+    {/* Charging Information */}
+    <div className="mt-4 flex w-[78%] justify-between gap-4 text-base font-bold sm:text-lg">
+      <span className="whitespace-nowrap">
+        Plugged in
+      </span>
+
+      <span data-charged className="text-right">
+        70 to 80% after 4 hours
+      </span>
+    </div>
+
+  </div>
+</section>
 
             {/* Reserve and everyday features */}
           <section
   aria-labelledby="reserve-title"
-  className="relative overflow-hidden bg-[#1B1B1B] py-14 md:py-12"
+  className="relative overflow-hidden bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] py-14 md:py-12"
 >
   <div
     className={`${WRAP} grid items-stretch gap-8 lg:grid-cols-2 lg:gap-0`}
@@ -528,7 +559,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
     {/* LEFT SIDE - RESERVE FEATURE */}
     {/* ====================================== */}
 
-    <div className="relative isolate flex flex-col justify-center overflow-hidden bg-[#111712] px-6 py-10  sm:px-10 lg:px-14 md:py-12">
+    <div className="relative isolate flex flex-col justify-center overflow-hidden bg-[#09150D] px-6 py-10  sm:px-10 lg:px-14 md:py-12">
 
       {/* Background Gradient */}
 
@@ -539,14 +570,14 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
           background: `
             radial-gradient(
               ellipse at 0% 100%,
-              rgba(0, 170, 80, 0.32) 0%,
+              rgba(25, 255, 102, 0.22) 0%,
               transparent 65%
             ),
             linear-gradient(
               135deg,
-              #151D17 0%,
-              #101511 55%,
-              #07110B 100%
+              #14241A 0%,
+              #0D1710 55%,
+              #050805 100%
             )
           `,
         }}
@@ -556,7 +587,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[380px] w-[380px] rounded-full bg-[#65D82E]/[0.05]"
+        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[380px] w-[380px] rounded-full bg-[#19FF66]/[0.05]"
       />
 
       {/* Background Battery Icon */}
@@ -573,10 +604,10 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
         <Zap
           size={21}
           strokeWidth={1.8}
-          className="text-[#20C65A]"
+          className="text-[#19FF66]"
         />
 
-        <span className="bg-[linear-gradient(105deg,#16C955_0%,#A5FA00_100%)] bg-clip-text text-[16px] font-semibold text-transparent lg:text-[18px]">
+        <span className="bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-[16px] font-semibold text-transparent lg:text-[18px]">
           One-Touch Rescue
         </span>
       </div>
@@ -587,7 +618,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
         id="reserve-title"
         className="m-0 font-bold"
       >
-        <span className="block w-fit whitespace-nowrap bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] bg-clip-text text-[clamp(68px,7vw,110px)] font-extrabold leading-[1] tracking-[-0.055em] text-transparent">
+        <span className="block w-fit whitespace-nowrap bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-[clamp(68px,7vw,110px)] font-extrabold leading-[1] tracking-[-0.055em] text-transparent">
           5–6 km
         </span>
 
@@ -619,7 +650,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
           <House
             size={56}
             strokeWidth={1.4}
-            className="shrink-0 text-[#43DF43] drop-shadow-[0_0_10px_rgba(67,223,67,0.3)]"
+            className="shrink-0 text-[#19FF66] drop-shadow-[0_0_10px_rgba(25,255,102,0.3)]"
           />
 
           {/* Running Scooter */}
@@ -640,8 +671,8 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
         {/* Green Road Line */}
 
-        <div className="relative mt-1 h-[3px] w-full overflow-hidden rounded-full bg-[#23452A]">
-          <div className="absolute inset-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)]" />
+        <div className="relative mt-1 h-[3px] w-full overflow-hidden rounded-full bg-[#14532b]">
+          <div className="absolute inset-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)]" />
 
           {/* Running Light */}
 
@@ -650,7 +681,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
         {/* Road Glow */}
 
-        <div className="mt-1 h-[5px] w-full bg-[#27DB52]/30 blur-[6px]" />
+        <div className="mt-1 h-[5px] w-full bg-[#19FF66]/30 blur-[6px]" />
       </div>
     </div>
 
@@ -660,7 +691,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
     <dl
       data-list
-      className="m-0 grid grid-cols-1 gap-px overflow-hidden bg-white/15 sm:grid-cols-2"
+      className="m-0 grid grid-cols-1 gap-px overflow-hidden bg-[#19FF66]/15 sm:grid-cols-2"
     >
       {EXTRAS.map(([name, text], index) => {
         const icons = [
@@ -677,27 +708,27 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
         return (
           <div
             key={name}
-            className="group relative isolate flex min-h-[230px] flex-col justify-center overflow-hidden bg-[#242424] p-7 transition-colors duration-500 hover:bg-[#202520] sm:p-8 lg:min-h-[260px] lg:p-9"
+            className="group relative isolate flex min-h-[230px] flex-col justify-center overflow-hidden bg-[#0B140E] p-7 transition-colors duration-500 hover:bg-[#0F2016] sm:p-8 lg:min-h-[260px] lg:p-9"
           >
             {/* Green Hover Background */}
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_100%,rgba(22,189,80,0.14),transparent_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_100%,rgba(25,255,102,0.16),transparent_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
 
             {/* Green Glowing Left Border */}
 
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-[#20CF59] opacity-0 shadow-[0_0_12px_2px_rgba(32,207,89,0.65)] transition-all duration-500 group-hover:scale-y-100 group-hover:opacity-100"
+              className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-[#19FF66] opacity-0 shadow-[0_0_12px_2px_rgba(25,255,102,0.65)] transition-all duration-500 group-hover:scale-y-100 group-hover:opacity-100"
             />
 
             {/* Large Background Number */}
 
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-5 top-4 select-none text-[52px] font-extrabold leading-none tracking-[-0.05em] text-white/[0.045] transition-colors duration-500 group-hover:text-[#20CF59]/10 lg:text-[66px]"
+              className="pointer-events-none absolute right-5 top-4 select-none text-[52px] font-extrabold leading-none tracking-[-0.05em] text-white/[0.045] transition-colors duration-500 group-hover:text-[#19FF66]/10 lg:text-[66px]"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -706,7 +737,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
             <dt className="relative z-10">
 
-              <span className="mb-6 inline-flex items-center justify-center text-[#49D839] transition-all duration-500 group-hover:-translate-y-1 group-hover:scale-110 group-hover:text-[#20CF59] group-hover:drop-shadow-[0_0_12px_rgba(32,207,89,0.45)]">
+              <span className="mb-6 inline-flex items-center justify-center text-[#19FF66] transition-all duration-500 group-hover:-translate-y-1 group-hover:scale-110 group-hover:text-[#19FF66] group-hover:drop-shadow-[0_0_12px_rgba(25,255,102,0.45)]">
                 <Icon
                   size={48}
                   strokeWidth={1.4}
@@ -714,7 +745,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                 />
               </span>
 
-              <span className="block text-[21px] font-bold leading-[1.3] tracking-[-0.025em] text-white transition-colors duration-300 group-hover:text-[#20CF59] lg:text-[24px]">
+              <span className="block text-[21px] font-bold leading-[1.3] tracking-[-0.025em] text-white transition-colors duration-300 group-hover:text-[#19FF66] lg:text-[24px]">
                 {name}
               </span>
             </dt>
@@ -729,7 +760,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
             <span
               aria-hidden="true"
-              className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-transform duration-500 group-hover:scale-x-100"
+              className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] transition-transform duration-500 group-hover:scale-x-100"
             />
           </div>
         );
@@ -771,13 +802,13 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
 <section
   aria-labelledby="specs-title"
-  className="relative overflow-hidden bg-[#1B1B1B] py-14 md:py-12"
+  className="relative overflow-hidden bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] py-14 md:py-12"
 >
   <div className={WRAP}>
 
     {/* Section Heading */}
     <div className="mb-10 text-center lg:mb-14">
-      <span className="inline-block bg-[linear-gradient(105deg,#16C955_0%,#A5FA00_100%)] bg-clip-text text-[15px] font-semibold text-transparent lg:text-[17px]">
+      <span className="inline-block bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-[15px] font-semibold text-transparent lg:text-[17px]">
         Technical Details
       </span>
 
@@ -795,21 +826,21 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
     </div>
 
     {/* Specifications Table */}
-    <div className="relative overflow-hidden border border-white/10">
+    <div className="relative overflow-hidden border border-[#19FF66]/20">
 
       {/* Top Gradient Line */}
-      <div className="h-[3px] w-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)]" />
+      <div className="h-[3px] w-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)]" />
 
       {/* Table Header */}
-      <div className="grid grid-cols-[1fr_1fr] border-b border-white/10 bg-[#151515] md:grid-cols-[2fr_3fr]">
+      <div className="grid grid-cols-[1fr_1fr] border-b border-white/10 bg-[#102219] md:grid-cols-[2fr_3fr]">
         <div className="border-r border-white/10 px-4 py-5 sm:px-8 lg:px-10 lg:py-6">
-          <span className="text-[16px] font-bold text-[#52DE36] lg:text-[21px]">
+          <span className="text-[16px] font-bold text-[#19FF66] lg:text-[21px]">
             Specifications
           </span>
         </div>
 
         <div className="px-4 py-5 sm:px-8 lg:px-10 lg:py-6">
-          <span className="text-[16px] font-bold text-[#52DE36] lg:text-[21px]">
+          <span className="text-[16px] font-bold text-[#19FF66] lg:text-[21px]">
             Details
           </span>
         </div>
@@ -820,12 +851,12 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
         {SPECS.map(([name, value]) => (
           <div
             key={name}
-            className="group relative grid grid-cols-[1fr_1fr] border-b border-white/[0.08] transition-colors duration-300 last:border-b-0 odd:bg-[#252525] even:bg-[#202020] hover:!bg-[#253027] md:grid-cols-[2fr_3fr]"
+            className="group relative grid grid-cols-[1fr_1fr] border-b border-white/[0.08] transition-colors duration-300 last:border-b-0 odd:bg-[#0D1710] even:bg-[#0A120D] hover:!bg-[#12301D] md:grid-cols-[2fr_3fr]"
           >
             {/* Green Hover Border */}
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0 h-full w-[2px] origin-center scale-y-0 bg-[#20CF59] shadow-[0_0_10px_rgba(32,207,89,0.7)] transition-transform duration-300 group-hover:scale-y-100"
+              className="absolute left-0 top-0 h-full w-[2px] origin-center scale-y-0 bg-[#19FF66] shadow-[0_0_10px_rgba(25,255,102,0.7)] transition-transform duration-300 group-hover:scale-y-100"
             />
 
             {/* Specification Name */}
@@ -834,7 +865,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
               {/* Green Indicator */}
               <span
                 aria-hidden="true"
-                className="hidden h-[7px] w-[7px] shrink-0 rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-all duration-300 group-hover:scale-125 group-hover:shadow-[0_0_10px_rgba(98,232,36,0.8)] sm:block"
+                className="hidden h-[7px] w-[7px] shrink-0 rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] transition-all duration-300 group-hover:scale-125 group-hover:shadow-[0_0_10px_rgba(98,232,36,0.8)] sm:block"
               />
 
               <span className="text-[14px] font-medium leading-[1.5] text-[#C5C5C5] transition-colors duration-300 group-hover:text-white sm:text-[16px] lg:text-[18px]">
@@ -843,7 +874,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             </dt>
 
             {/* Specification Value */}
-            <dd className="m-0 flex min-w-0 items-center px-4 py-5 text-[14px] font-semibold leading-[1.5] text-white transition-colors duration-300 group-hover:text-[#62E824] sm:px-8 sm:text-[16px] lg:px-10 lg:py-6 lg:text-[18px]">
+            <dd className="m-0 flex min-w-0 items-center px-4 py-5 text-[14px] font-semibold leading-[1.5] text-white transition-colors duration-300 group-hover:text-[#19FF66] sm:px-8 sm:text-[16px] lg:px-10 lg:py-6 lg:text-[18px]">
               {value}
             </dd>
           </div>
@@ -856,7 +887,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             {/* Other models */}
        <section
   aria-labelledby="more-title"
-  className="w-full overflow-hidden bg-[#1B1B1B] py-12 md:py-0"
+  className="w-full overflow-hidden bg-[#050805] py-12 md:py-0"
 >
   <div className="mx-auto grid max-w-[1920px] grid-cols-1 lg:grid-cols-2">
 
@@ -886,8 +917,8 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
           background: `
             linear-gradient(
               35deg,
-              rgba(0, 160, 85, 0.75) 0%,
-              rgba(0, 100, 60, 0.40) 28%,
+              rgba(10, 160, 65, 0.7) 0%,
+              rgba(8, 90, 40, 0.40) 28%,
               rgba(0, 30, 30, 0.18) 60%,
               rgba(0, 0, 0, 0.25) 100%
             )
@@ -896,13 +927,13 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
       />
 
       {/* Bottom Green Glow */}
-      <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#00C66A]/20 blur-[130px]" />
+      <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#19FF66]/15 blur-[130px]" />
 
       {/* Content */}
       <div className="relative z-10 w-full px-6 py-14 sm:px-12 md:px-16 lg:pl-[12%] lg:pr-10 xl:pl-[17%]">
 
         {/* Subtitle */}
-        <span className="inline-block bg-[linear-gradient(105deg,#16C955_0%,#A5FA00_100%)] bg-clip-text text-[16px] font-semibold text-transparent lg:text-[20px]">
+        <span className="inline-block bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-[16px] font-semibold text-transparent lg:text-[20px]">
           Ride Now
         </span>
 
@@ -927,7 +958,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
         <div className="mt-10 lg:mt-16">
           <Link
             href="/contact"
-            className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] px-10 py-4 text-[16px] font-semibold text-black no-underline transition-all duration-300 hover:-translate-y-1 hover:brightness-110 lg:min-h-[58px] lg:px-12 lg:text-[18px]"
+            className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-10 py-4 text-[16px] font-semibold text-black no-underline transition-all duration-300 hover:-translate-y-1 hover:brightness-110 lg:min-h-[58px] lg:px-12 lg:text-[18px]"
           >
             Book Today
           </Link>
@@ -942,7 +973,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
     <ul
       data-list
       role="list"
-      className={`m-0 grid list-none gap-px bg-white/15 p-0 ${
+      className={`m-0 grid list-none gap-px bg-[#19FF66]/15 p-0 ${
         MORE.length <= 4
           ? "grid-cols-2"
           : "grid-cols-2 sm:grid-cols-3"
@@ -951,14 +982,14 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
       {MORE.map(({ name, src, href }) => (
         <li
           key={name}
-          className="relative min-h-[160px] overflow-hidden bg-[#1B1B1B] sm:min-h-[200px] lg:min-h-[195px]"
+          className="relative min-h-[160px] overflow-hidden bg-[#0B140E] sm:min-h-[200px] lg:min-h-[195px]"
         >
           <Link
             href={href || "/products"}
-            className={`group relative flex h-full min-h-[160px] w-full items-center justify-center overflow-hidden bg-[#1B1B1B] text-white no-underline sm:min-h-[200px] ${ON_DARK}`}
+            className={`group relative flex h-full min-h-[160px] w-full items-center justify-center overflow-hidden bg-[#0B140E] text-white no-underline sm:min-h-[200px] ${ON_DARK}`}
           >
             {/* Hover Background */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#454545_0%,#222222_50%,#090909_100%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#1f7a38_0%,#10351c_50%,#050805_100%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100" />
 
             {/* Scooter Image */}
             <div className="absolute inset-0 flex items-center justify-center overflow-hidden opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100 max-lg:opacity-40">
@@ -977,7 +1008,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             <div className="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
 
             {/* Subtle Green Bottom Glow */}
-            <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#16C955]/15 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#19FF66]/15 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
             {/* Scooter Name */}
             <div className="relative z-10 flex flex-col items-center justify-center px-3 text-center">
@@ -987,7 +1018,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
             </div>
 
             {/* Animated Bottom Green Line */}
-            <span className="absolute inset-x-0 bottom-0 z-10 h-[2px] origin-left scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-transform duration-500 group-hover:scale-x-100" />
+            <span className="absolute inset-x-0 bottom-0 z-10 h-[2px] origin-left scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] transition-transform duration-500 group-hover:scale-x-100" />
           </Link>
         </li>
       ))}
@@ -997,11 +1028,11 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
             {/* Last step */}
             <section aria-labelledby="price-title" className={`${WRAP} pb-16 md:py-12`}>
-                <div className="flex flex-col gap-8 rounded-[28px] bg-[#263a17] bg-[radial-gradient(ellipse_60%_120%_at_100%_0%,rgba(141,198,63,0.55),transparent)] px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:rounded-[40px] lg:p-16">
+                <div className="flex flex-col gap-8 rounded-[28px] border border-solid border-[#19FF66]/20 bg-[radial-gradient(ellipse_60%_120%_at_100%_0%,rgba(25,255,102,0.32),transparent),linear-gradient(135deg,#102219_0%,#0D1710_100%)] px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:rounded-[40px] lg:p-16">
                     <h2 id="price-title" className={`${HEADING} max-w-[11em]`}>Get the G Classic price for your city</h2>
                     <div className="flex shrink-0 flex-wrap gap-3">
-                        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`${BUTTON} bg-[#8DC63F] text-black hover:bg-[#34cf3a] max-sm:w-full ${ON_DARK}`}>Get price on WhatsApp</a>
-                        <a href={`mailto:${email}`} className={`${BUTTON} border-2 border-solid border-white bg-[#0d110b] text-white hover:bg-black max-sm:w-full ${ON_DARK}`}>Email us</a>
+                        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`${BUTTON} bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black hover:brightness-110 max-sm:w-full ${ON_DARK}`}>Get price on WhatsApp</a>
+                        <a href={`mailto:${email}`} className={`${BUTTON} border-2 border-solid border-[#19FF66]/60 bg-[#050805] text-[#19FF66] hover:border-[#19FF66] hover:bg-[#19FF66] hover:text-black max-sm:w-full ${ON_DARK}`}>Email us</a>
                     </div>
                 </div>
             </section>

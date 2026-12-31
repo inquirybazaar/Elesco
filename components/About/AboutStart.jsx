@@ -32,16 +32,16 @@ export default function AboutStart() {
   }, { scope: root });
 
   return (
-    <section ref={root} aria-labelledby="start-title" className="overflow-x-clip bg-[#090B09]">
-      <div className="bg-[#8DC63F] px-5 pb-28 pt-16 text-center text-black sm:px-8 lg:pb-36 md:pt-15">
+    <section ref={root} aria-labelledby="start-title" className="overflow-x-clip bg-[#050805] text-white">
+      <div className="bg-[radial-gradient(ellipse_50%_42%_at_50%_68%,rgba(25,255,102,0.3),rgba(98,232,36,0.09)_55%,transparent),linear-gradient(180deg,#050805_0%,#09150D_55%,#050805_100%)] px-5 pb-28 pt-16 text-center sm:px-8 lg:pb-36 md:pt-15">
         <h2 id="start-title" data-rise className="mx-auto my-0 max-w-[16ch] text-balance text-[clamp(38px,5.6vw,56px)] font-extrabold leading-none tracking-[-0.045em] [font-stretch:108%]">
-          Come and ride electric with us
+          Come and <span className="bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent">ride electric</span> with us
         </h2>
-        <p data-rise className="mx-auto mb-0 mt-5 max-w-[50ch] text-lg leading-relaxed">
+        <p data-rise className="mx-auto mb-0 mt-5 max-w-[50ch] text-lg leading-relaxed text-neutral-300">
           Tell us how you travel and we will help you find the right Elesco, or show you one near your home.
         </p>
         <div data-rise className="mt-7">
-          <Link href="/contact" className={`inline-flex min-h-13 items-center rounded-full bg-black px-8 text-base font-bold text-[#8DC63F] no-underline transition-colors hover:bg-[#272D24] focus-visible:outline-black ${FOCUS}`}>
+          <Link href="/contact" className={`inline-flex min-h-13 items-center rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-8 text-base font-bold text-black no-underline transition-[filter] hover:brightness-110 focus-visible:outline-white ${FOCUS}`}>
             Talk to us
           </Link>
         </div>
@@ -60,10 +60,10 @@ export default function AboutStart() {
       <div data-cards className="relative mx-auto -mt-20 grid max-w-[1280px] gap-4 px-5 pb-16 sm:px-8 md:grid-cols-3 lg:-mt-24 lg:gap-5 lg:px-12 lg:pb-24">
         {WAYS.map(({ title, text, href, Icon }) => (
           <div key={title} data-card>
-            <Link href={href} className={`group flex h-full flex-col rounded-[28px] bg-[#1a2115] p-6 text-white no-underline shadow-[0_24px_50px_-20px_rgba(0,0,0,0.65)] transition-colors duration-300 hover:bg-[#2a3820] focus-visible:outline-white lg:p-8 ${FOCUS}`}>
+            <Link href={href} className={`group flex h-full flex-col rounded-[28px] border border-solid border-[#19FF66]/15 bg-[linear-gradient(145deg,#14241A_0%,#0D1710_100%)] p-6 text-white no-underline shadow-[0_24px_50px_-20px_rgba(0,0,0,0.65)] transition-[border-color,box-shadow] duration-300 hover:border-[#19FF66]/50 hover:shadow-[0_16px_50px_-24px_rgba(25,255,102,0.5)] focus-visible:outline-white lg:p-8 ${FOCUS}`}>
               <span className="flex items-center justify-between">
-                <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-2xl bg-[#8DC63F] text-black"><Icon size={27} /></span>
-                <ArrowUpRight size={24} aria-hidden="true" className="text-[#8DC63F] transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none" />
+                <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-2xl bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black"><Icon size={27} /></span>
+                <ArrowUpRight size={24} aria-hidden="true" className="text-[#19FF66] transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none" />
               </span>
               <strong className="mt-6 text-2xl font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">{title}</strong>
               <span className="mt-2 text-base leading-relaxed text-neutral-300">{text}</span>
