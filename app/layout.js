@@ -35,7 +35,7 @@ export default async function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         {/* The navbar reads the address to mark the current page, which /products/[slug] only knows on request. */}
-        <Suspense fallback={<div className="h-[var(--navbar-full)] shrink-0 bg-[#090B09]" />}>
+        <Suspense fallback={<div className="h-[var(--navbar-full)] shrink-0 bg-[#050805]" />}>
           <Navbar />
         </Suspense>
         {children}

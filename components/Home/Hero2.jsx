@@ -324,9 +324,9 @@ export default function Hero2() {
             >
               {/* Subtitle */}
 
-              <span className="hero-subtitle block text-lg font-bold text-[#8DC63F] lg:text-xl">
-                {currentSlide.subtitle}
-              </span>
+          <span className="hero-subtitle block w-fit bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-lg font-bold text-transparent lg:text-xl">
+  {currentSlide.subtitle}
+</span>
 
               {/* Heading */}
 

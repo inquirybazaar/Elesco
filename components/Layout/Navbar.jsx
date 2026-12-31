@@ -268,7 +268,7 @@ export default function Navbar({
 
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 border-0 border-b border-solid border-white/10 bg-[#090B09]/90 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-opacity duration-500 ${
+        className={`pointer-events-none absolute inset-0 border-0 border-b border-solid border-white/10 bg-[#050805]/90 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-opacity duration-500 ${
           clear ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -296,7 +296,7 @@ export default function Navbar({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex items-center justify-center text-white transition-all duration-300 hover:-translate-y-0.5 hover:text-[#8DC63F]"
+                  className="flex items-center justify-center text-white transition-all duration-300 hover:-translate-y-0.5 hover:text-[#19FF66]"
                 >
                   <SocialIcon size={17} />
                 </a>
@@ -319,7 +319,7 @@ export default function Navbar({
               type="button"
               aria-label="Previous announcement"
               onClick={previousAnnouncement}
-              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-white transition-all duration-300 hover:-translate-x-1 hover:text-[#8DC63F]"
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-white transition-all duration-300 hover:-translate-x-1 hover:text-[#19FF66]"
             >
               <ChevronLeft
                 className="h-4 w-4 lg:h-6 lg:w-6"
@@ -336,7 +336,7 @@ export default function Navbar({
                   href={item.href}
                   aria-hidden={announcement !== index}
                   tabIndex={announcement === index ? 0 : -1}
-                  className={`absolute inset-x-0 truncate text-center text-[12px] font-medium text-white no-underline transition-all duration-500 hover:text-[#8DC63F] sm:text-sm  ${
+                  className={`absolute inset-x-0 truncate text-center text-[12px] font-medium text-white no-underline transition-all duration-500 hover:text-[#19FF66] sm:text-sm  ${
                     announcement === index
                       ? "translate-y-0 opacity-100"
                       : "pointer-events-none translate-y-7 opacity-0"
@@ -353,7 +353,7 @@ export default function Navbar({
               type="button"
               aria-label="Next announcement"
               onClick={nextAnnouncement}
-              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-white transition-all duration-300 hover:translate-x-1 hover:text-[#8DC63F]"
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-white transition-all duration-300 hover:translate-x-1 hover:text-[#19FF66]"
             >
               <ChevronRight
                 className="h-4 w-4 lg:h-6 lg:w-6"
@@ -367,7 +367,7 @@ export default function Navbar({
           <div className="hidden items-center justify-end lg:flex">
             <Link
               href="/become-a-distributor"
-              className="group inline-flex items-center gap-2 text-[16px] md:text-sm font-medium text-white no-underline transition-colors duration-300 hover:text-[#8DC63F]"
+              className="group inline-flex items-center gap-2 text-[16px] md:text-sm font-medium text-white no-underline transition-colors duration-300 hover:text-[#19FF66]"
             >
               Become a Distributor
 
@@ -424,8 +424,8 @@ export default function Navbar({
                   onClick={closeMenu}
                   className={`relative flex h-full items-center gap-1.5 whitespace-nowrap text-[15px] md:text-sm font-semibold no-underline transition-colors duration-300   ${
                     isActive(link.href)
-                      ? "text-[#8DC63F]"
-                      : "text-white hover:text-[#8DC63F]"
+                      ? "text-[#19FF66]"
+                      : "text-white hover:text-[#19FF66]"
                   }`}
                 >
                   {link.label}
@@ -447,8 +447,8 @@ export default function Navbar({
                   <span
                     className={`absolute bottom-0 left-0 h-[2px] w-full origin-left transition-transform duration-300 ${
                       isActive(link.href)
-                        ? "scale-x-100 bg-[#8DC63F]"
-                        : "scale-x-0 bg-[#8DC63F] group-hover:scale-x-100"
+                        ? "scale-x-100 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)]"
+                        : "scale-x-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] group-hover:scale-x-100"
                     }`}
                   />
                 </Link>
@@ -459,7 +459,7 @@ export default function Navbar({
 
                 {link.dropdown && (
                   <div
-                    className={`absolute left-0 top-full min-w-[250px] overflow-hidden rounded-b-2xl border border-[#3b4a30] bg-[#131712] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 ${
+                    className={`absolute left-0 top-full min-w-[250px] overflow-hidden rounded-b-2xl border border-[#19FF66]/20 bg-[#09150D] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 ${
                       activeDropdown === link.label
                         ? "visible translate-y-0 opacity-100"
                         : "invisible translate-y-3 opacity-0"
@@ -470,7 +470,7 @@ export default function Navbar({
                         key={item.href}
                         href={item.href}
                         onClick={closeMenu}
-                        className="group/item flex items-center justify-between rounded-lg px-4 py-3.5 text-[15px] font-medium text-white no-underline transition-all duration-300 hover:bg-[#8DC63F]/10 hover:pl-5 hover:text-[#8DC63F]"
+                        className="group/item flex items-center justify-between rounded-lg px-4 py-3.5 text-[15px] font-medium text-white no-underline transition-all duration-300 hover:bg-[#19FF66]/10 hover:pl-5 hover:text-[#19FF66]"
                       >
                         {item.label}
 
@@ -484,7 +484,7 @@ export default function Navbar({
                     <Link
                       href="/products"
                       onClick={closeMenu}
-                      className="mt-2 flex items-center justify-between border-t border-white/10 px-4 py-3 text-sm font-semibold text-[#8DC63F] no-underline"
+                      className="mt-2 flex items-center justify-between border-t border-white/10 px-4 py-3 text-sm font-semibold text-[#19FF66] no-underline"
                     >
                       View All Scooters
 
@@ -508,7 +508,7 @@ export default function Navbar({
               aria-expanded={menuOpen}
               aria-controls="elesco-mobile-menu"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-white transition-colors hover:text-[#8DC63F]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-white transition-colors hover:text-[#19FF66]"
             >
               {menuOpen ? (
                 <X size={28} strokeWidth={1.5} />
@@ -552,7 +552,7 @@ export default function Navbar({
               href={phoneLink}
               aria-label={`Call Elesco ${phone}`}
               title={phone}
-              className="flex items-center justify-center text-white transition-all duration-300 hover:-translate-y-1 hover:text-[#8DC63F]"
+              className="flex items-center justify-center text-white transition-all duration-300 hover:-translate-y-1 hover:text-[#19FF66]"
             >
               <Phone
                 className="h-[19px] w-[19px] lg:h-[23px] lg:w-[23px]"
@@ -568,7 +568,7 @@ export default function Navbar({
               rel="noopener noreferrer"
               aria-label="WhatsApp Elesco"
               title="WhatsApp"
-              className="flex items-center justify-center text-white transition-all duration-300 hover:-translate-y-1 hover:text-[#25D366]"
+              className="flex items-center justify-center text-white transition-all duration-300 hover:-translate-y-1 hover:text-[#19FF66]"
             >
               <FaWhatsapp className="h-[22px] w-[22px] lg:h-[25px] lg:w-[25px]" />
             </a>
@@ -582,7 +582,7 @@ export default function Navbar({
 
       <div
         id="elesco-mobile-menu"
-        className={`absolute inset-x-0 top-full overflow-hidden border-t border-white/10 bg-[#090B09] shadow-2xl transition-all duration-500 lg:hidden ${
+        className={`absolute inset-x-0 top-full overflow-hidden border-t border-white/10 bg-[#050805] shadow-2xl transition-all duration-500 lg:hidden ${
           menuOpen
             ? "visible max-h-[calc(100dvh-118px)] overflow-y-auto opacity-100"
             : "invisible max-h-0 opacity-0"
@@ -603,7 +603,7 @@ export default function Navbar({
                   onClick={closeMenu}
                   className={`flex-1 py-4 text-[18px] font-semibold no-underline transition-colors ${
                     isActive(link.href)
-                      ? "text-[#8DC63F]"
+                      ? "text-[#19FF66]"
                       : "text-white"
                   }`}
                 >
@@ -648,7 +648,7 @@ export default function Navbar({
                         key={item.href}
                         href={item.href}
                         onClick={closeMenu}
-                        className="flex items-center justify-between px-4 py-3 text-[15px] text-white/80 no-underline transition hover:text-[#8DC63F]"
+                        className="flex items-center justify-between px-4 py-3 text-[15px] text-white/80 no-underline transition hover:text-[#19FF66]"
                       >
                         {item.label}
 
@@ -665,7 +665,7 @@ export default function Navbar({
           <Link
             href="/become-a-distributor"
             onClick={closeMenu}
-            className="mt-6 flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#8DC63F] px-5 py-3 text-base font-bold text-black no-underline"
+            className="mt-6 flex min-h-12 items-center justify-center gap-3 rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-5 py-3 text-base font-bold text-black no-underline"
           >
             Become a Distributor
 
@@ -694,7 +694,7 @@ export default function Navbar({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-white transition-colors hover:text-[#8DC63F]"
+                  className="text-white transition-colors hover:text-[#19FF66]"
                 >
                   <SocialIcon size={20} />
                 </a>
