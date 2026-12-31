@@ -108,13 +108,13 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
 
   return (
     <>
-      <section ref={banner} id="top" aria-labelledby="products-title" className="relative overflow-hidden bg-[#8DC63F]">
+      <section ref={banner} id="top" aria-labelledby="products-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_45%_75%_at_68%_45%,rgba(25,255,102,0.26),rgba(98,232,36,0.08)_55%,transparent),linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="relative flex h-[clamp(210px,31vw,430px)] items-end">
-            <h1 id="products-title" data-enter aria-label="Range" className={`m-0 flex overflow-hidden whitespace-nowrap text-[clamp(60px,20.5vw,290px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-black [font-stretch:104%] ${ENTERS}`}>
-              {[...TITLE].map((letter, i) => <span key={i} data-letter aria-hidden="true" className="block pr-[0.03em] pt-[0.06em]">{letter}</span>)}
+            <h1 id="products-title" data-enter aria-label="Range" className={`m-0 flex overflow-hidden whitespace-nowrap text-[clamp(48px,19vw,290px)] lg:text-[clamp(60px,20.5vw,290px)] font-extrabold leading-[0.8] tracking-[-0.06em] text-white [font-stretch:104%] ${ENTERS}`}>
+              {[...TITLE].map((letter, i) => <span key={i} data-letter aria-hidden="true" className="block bg-[linear-gradient(180deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text pr-[0.03em] pt-[0.06em] text-transparent">{letter}</span>)}
             </h1>
-            <div data-enter data-scooter className={`absolute bottom-42 right-[17%] w-[clamp(140px,33vw,480px)] origin-[20%_100%] ${ENTERS}`}>
+            <div data-enter data-scooter className={`absolute bottom-[13vw] right-[17%] lg:bottom-42 w-[clamp(140px,33vw,480px)] origin-[20%_100%] ${ENTERS}`}>
 <Image
   unoptimized
   src="/scooter-running.webp"
@@ -127,10 +127,10 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
 />            </div>
           </div>
 
-          <div data-bar className="relative -mb-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-t-[28px] bg-[#1b1b1b] px-5 pb-5 pt-6 text-white sm:px-8">
+          <div data-bar className="relative -mb-px flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-t-[28px] border border-b-0 border-solid border-[#19FF66]/20 bg-[#09150D] px-5 pb-5 pt-6 text-white sm:px-8">
             <p className="m-0 text-[clamp(24px,2.6vw,34px)] font-bold leading-tight tracking-[-0.03em] [font-stretch:106%]">Find the Elesco for you</p>
-            <form role="search" onSubmit={(event) => { event.preventDefault(); toResults(); }} className="flex w-full items-center rounded-full bg-[#1f271a] p-1.5 pl-5 focus-within:outline focus-within:outline-[3px] focus-within:outline-[#8DC63F] md:w-[440px]">
-              <Search size={20} aria-hidden="true" className="shrink-0 text-[#8DC63F]" />
+            <form role="search" onSubmit={(event) => { event.preventDefault(); toResults(); }} className="flex w-full items-center rounded-full border border-solid border-[#19FF66]/25 bg-[#050805] p-1.5 pl-5 focus-within:outline focus-within:outline-[3px] focus-within:outline-[#19FF66] md:w-[440px]">
+              <Search size={20} aria-hidden="true" className="shrink-0 text-[#19FF66]" />
               <input
                 type="search"
                 value={search}
@@ -139,13 +139,13 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
                 placeholder="Try “red” or “cargo”"
                 className="min-w-0 flex-1 border-0 bg-transparent px-3 text-base text-white outline-none placeholder:text-neutral-400 [&::-webkit-search-cancel-button]:hidden"
               />
-              <button type="submit" className={`min-h-11 cursor-pointer rounded-full border-0 bg-[#8DC63F] px-6 text-base font-bold text-black transition-colors hover:bg-[#34cf3a] ${ON_DARK}`}>Search</button>
+              <button type="submit" className={`min-h-11 cursor-pointer rounded-full border-0 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-6 text-base font-bold text-black transition-[filter] hover:brightness-110 ${ON_DARK}`}>Search</button>
             </form>
           </div>
         </div>
       </section>
 
-      <section ref={results} aria-labelledby="results-title" className="bg-[#1b1b1b] text-white">
+      <section ref={results} aria-labelledby="results-title" className="bg-[linear-gradient(180deg,#09150D_0%,#050805_100%)] text-white">
         <div className="mx-auto grid max-w-[1440px] gap-x-8 gap-y-8 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-[240px_1fr] lg:px-12 lg:pb-24 lg:pt-12">
           <aside aria-label="Filters" className="min-w-0 lg:sticky lg:top-[calc(var(--navbar-height)+24px)] lg:self-start">
             <h2 className="m-0 mb-3 text-xl font-bold max-lg:sr-only">Category</h2>
@@ -158,7 +158,7 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
                     type="button"
                     aria-pressed={current}
                     onClick={() => change(() => setCategory(key))}
-                    className={`flex min-h-12 shrink-0 cursor-pointer items-center gap-3 rounded-2xl border-0 px-4 text-base font-semibold transition-colors ${current ? 'bg-[#8DC63F] text-black' : 'bg-[#161a14] text-white hover:bg-[#1f271a] lg:bg-transparent'} ${ON_DARK}`}
+                    className={`flex min-h-12 shrink-0 cursor-pointer items-center gap-3 rounded-2xl border-0 px-4 text-base font-semibold transition-colors ${current ? 'bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black' : 'bg-[#0D1710] text-white hover:bg-[#12301D] lg:bg-transparent'} ${ON_DARK}`}
                   >
                     <Icon size={20} aria-hidden="true" />
                     {label}
@@ -180,7 +180,7 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
                   title={name}
                   aria-pressed={tone === name}
                   onClick={() => change(() => setTone(tone === name ? null : name))}
-                  className={`size-11 cursor-pointer rounded-full border-[3px] border-solid bg-transparent p-1 transition-colors ${tone === name ? 'border-[#34cf3a]' : 'border-transparent hover:border-white/30'} ${ON_DARK}`}
+                  className={`size-11 cursor-pointer rounded-full border-[3px] border-solid bg-transparent p-1 transition-colors ${tone === name ? 'border-[#19FF66]' : 'border-transparent hover:border-white/30'} ${ON_DARK}`}
                 >
                   <span className="block size-full rounded-full border border-solid border-white/35" style={{ background: swatch }} />
                 </button>
@@ -194,7 +194,7 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
                 {found.length} {found.length === 1 ? 'model' : 'models'}{tone && ` in ${tone.toLowerCase()}`}
               </h2>
               {filtered && (
-                <button type="button" onClick={clear} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-0 bg-[#1f271a] px-4 text-base font-semibold text-white transition-colors hover:text-[#8DC63F] ${ON_DARK}`}>
+                <button type="button" onClick={clear} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-0 bg-[#12301D] px-4 text-base font-semibold text-white transition-colors hover:text-[#19FF66] ${ON_DARK}`}>
                   <X size={18} aria-hidden="true" />
                   Clear filters
                 </button>
@@ -210,28 +210,28 @@ export default function Catalogue({ whatsappNumber = '919910426104' }) {
                 ))}
               </ul>
             ) : (
-              <div className="rounded-[28px] bg-[#161a14] px-6 py-16 text-center">
+              <div className="rounded-[28px] border border-solid border-[#19FF66]/15 bg-[linear-gradient(145deg,#14241A_0%,#0D1710_100%)] px-6 py-16 text-center">
                 <p className="m-0 text-2xl font-bold">No models match that</p>
                 <p className="m-0 mt-2 text-base text-neutral-300">Try another word or colour, or ask us and we will help you look.</p>
-                <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello Elesco, please help me find a scooter.')}`} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-flex min-h-12 items-center rounded-full bg-[#8DC63F] px-6 text-base font-bold text-black no-underline transition-colors hover:bg-[#34cf3a] ${ON_DARK}`}>
+                <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello Elesco, please help me find a scooter.')}`} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-flex min-h-12 items-center rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-6 text-base font-bold text-black no-underline transition-[filter] hover:brightness-110 ${ON_DARK}`}>
                   Ask on WhatsApp
                 </a>
               </div>
             )}
 
             {pages > 1 && (
-              <nav aria-label="Pages" className="mt-8 flex items-center justify-between border-0 border-t border-solid border-white/15 pt-5">
-                <button type="button" disabled={page === 0} onClick={() => turnTo(page - 1)} className={`${pageButton} bg-transparent text-white hover:text-[#8DC63F]`}>
+              <nav aria-label="Pages" className="mt-8 flex items-center justify-between border-0 border-t border-solid border-[#19FF66]/15 pt-5">
+                <button type="button" disabled={page === 0} onClick={() => turnTo(page - 1)} className={`${pageButton} bg-transparent text-white hover:text-[#19FF66]`}>
                   <Arrow path={ARROW_LEFT} /> Previous
                 </button>
                 <div className="flex gap-1">
                   {Array.from({ length: pages }, (_, i) => (
-                    <button key={i} type="button" aria-label={`Page ${i + 1}`} aria-current={page === i ? 'page' : undefined} onClick={() => turnTo(i)} className={`${pageButton} min-w-12 justify-center tabular-nums ${page === i ? 'bg-[#8DC63F] text-black' : 'bg-transparent text-white hover:bg-[#1f271a]'}`}>
+                    <button key={i} type="button" aria-label={`Page ${i + 1}`} aria-current={page === i ? 'page' : undefined} onClick={() => turnTo(i)} className={`${pageButton} min-w-12 justify-center tabular-nums ${page === i ? 'bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black' : 'bg-transparent text-white hover:bg-[#12301D]'}`}>
                       {i + 1}
                     </button>
                   ))}
                 </div>
-                <button type="button" disabled={page === pages - 1} onClick={() => turnTo(page + 1)} className={`${pageButton} bg-transparent text-white hover:text-[#8DC63F]`}>
+                <button type="button" disabled={page === pages - 1} onClick={() => turnTo(page + 1)} className={`${pageButton} bg-transparent text-white hover:text-[#19FF66]`}>
                   Next <Arrow path={ARROW_RIGHT} />
                 </button>
               </nav>

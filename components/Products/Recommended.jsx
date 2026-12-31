@@ -32,10 +32,10 @@ export default function Recommended({ whatsappNumber = '919910426104' }) {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     row.current.scrollBy({ left: direction * (row.current.firstElementChild.offsetWidth + 20), behavior: calm ? 'auto' : 'smooth' });
   };
-  const arrow = `bg-[#8DC63F] text-black hover:bg-[#34cf3a] disabled:pointer-events-none disabled:bg-[#161a14] disabled:text-neutral-500 ${ON_DARK}`;
+  const arrow = `bg-[#19FF66] text-black hover:bg-[#A5FA00] disabled:pointer-events-none disabled:bg-[#12301D] disabled:text-neutral-500 ${ON_DARK}`;
 
   return (
-    <section aria-labelledby="picks-title" className="overflow-hidden bg-black text-white">
+    <section aria-labelledby="picks-title" className="overflow-hidden bg-[#050805] text-white">
       <div className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
         <div className="mb-6 flex items-end justify-between gap-6">
           <h2 id="picks-title" className="m-0 text-balance text-[clamp(32px,4.2vw,56px)] font-bold leading-[1.05] tracking-[-0.035em] [font-stretch:106%]">Good ones to start with</h2>
