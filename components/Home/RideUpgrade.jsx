@@ -19,8 +19,12 @@ export default function RideUpgrade({
   image = "/elesco-banner.webp",
   storeHref = "/contact",
   rideHref = "/contact",
-  specs = {}, // for example { battery: "...", chargeTime: "...", range: "140 km", speed: "80 km/h" }
-}) {
+specs = {
+  battery: "5 kWh",
+  chargeTime: "4–5 Hours",
+  range: "140 km",
+  speed: "80 km/h",
+},}) {
   const root = useRef(null);
   const features = [
     [BatteryCharging, specs.battery, "Battery capacity"],
@@ -82,12 +86,12 @@ export default function RideUpgrade({
                   <span data-icon aria-hidden="true" className="mb-4 flex size-16 items-center justify-center rounded-full bg-[#8DC63F] text-black lg:size-[76px]">
                     <Icon className="size-8 lg:size-9" strokeWidth={1.7} />
                   </span>
-                  <span className={value ? "order-last mt-1 text-base text-neutral-300 transition-colors duration-300 group-hover:text-black" : "text-balance text-lg font-bold leading-tight tracking-[-0.02em] lg:text-2xl"}>
+                  <span className={value ? "order-last mt-1 text-base text-neutral-300 transition-colors duration-300 group-hover:text-black" : "text-balance text-lg font-bold leading-tight tracking-[-0.02em]"}>
                     {label}
                   </span>
                 </dt>
                 {value && (
-                  <dd className="m-0 text-[clamp(24px,3vw,42px)] font-extrabold leading-tight tracking-[-0.04em] [font-stretch:106%]">
+                  <dd className="m-0 text-[clamp(24px,3vw,32px)] font-extrabold leading-tight tracking-[-0.04em] [font-stretch:106%]">
                     {value}
                   </dd>
                 )}
