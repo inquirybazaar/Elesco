@@ -286,25 +286,27 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                         </p>
 
                         {/* Key Features */}
-                        <div className="mt-8 grid max-w-[580px] grid-cols-4 divide-x divide-white/15 border-y border-white/15 py-6">
-                            {KEY_FEATURES.map(({ icon: Icon, title }) => (
-                                <div
-                                    key={title}
-                                    className="group flex flex-col items-center justify-start gap-3 px-1 text-center sm:px-3"
-                                >
-                                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#8DC63F]/25 bg-[#8DC63F]/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#8DC63F] group-hover:bg-[#8DC63F] sm:h-14 sm:w-14">
-                                        <Icon
-                                            strokeWidth={1.6}
-                                            className="h-6 w-6 text-[#8DC63F] transition-colors duration-300 group-hover:text-black sm:h-7 sm:w-7"
-                                        />
-                                    </div>
+                   <div className="mt-8 grid max-w-[580px] grid-cols-4 divide-x divide-white/15 border-y border-white/15 py-6">
+  {KEY_FEATURES.map(({ icon: Icon, title }) => (
+    <div
+      key={title}
+      className="group flex flex-col items-center justify-start gap-3 px-1 text-center sm:px-3"
+    >
+      {/* Gradient Icon Background */}
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:brightness-110 sm:h-14 sm:w-14">
+        <Icon
+          strokeWidth={1.6}
+          className="h-6 w-6 text-black transition-transform duration-300 group-hover:scale-110 sm:h-7 sm:w-7"
+        />
+      </div>
 
-                                    <h3 className="m-0 text-[12px] font-semibold leading-[1.4] text-white transition-colors duration-300 group-hover:text-[#8DC63F] sm:text-[15px]">
-                                        {title}
-                                    </h3>
-                                </div>
-                            ))}
-                        </div>
+      {/* Feature Title */}
+      <h3 className="m-0 text-[12px] font-semibold leading-[1.4] text-white transition-colors duration-300 group-hover:text-[#62E824] sm:text-[15px]">
+        {title}
+      </h3>
+    </div>
+  ))}
+</div>
 
                         {/* Price */}
                         {PRICE && (
@@ -323,7 +325,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                                 href={whatsapp}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`${BUTTON} bg-[#8DC63F] text-black hover:bg-[#34cf3a] max-sm:w-full ${ON_DARK}`}
+                                className={`${BUTTON}  text-black bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] transition-all duration-300 hover:brightness-110 max-sm:w-full ${ON_DARK}`}
                             >
                                 {PRICE ? "Book on WhatsApp" : "Get price on WhatsApp"}
                             </a>
