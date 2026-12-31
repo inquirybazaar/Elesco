@@ -14,7 +14,7 @@ const LABEL = 'mt-2 text-[clamp(16px,2.6cqh,20px)] text-white';
 const CITY = 'absolute right-0 bottom-[var(--road)] h-[clamp(200px,44cqh,360px)] w-auto will-change-transform';
 const WIND = 'absolute h-1 rounded-full bg-[#34cf3a]';
 
-const TRIP = 100; // km covered by the scroll
+const TRIP = 80; // km covered by the scroll
 const PX_PER_KM = 44; // how far the road moves for each km
 const ARRIVE = 0.93; // the last part of the scroll holds the final numbers
 const SIGNS = [25, 50, 75];
@@ -101,8 +101,8 @@ export default function ScrollRide({
       const bob = Math.sin(road / 26) * 1.6 * fast;
       const lean = clamp(speed / 1400, -1, 1) * 1.1;
       body.current.style.transform = `translateY(${bob.toFixed(2)}px) rotate(${lean.toFixed(2)}deg)`;
-      spin.current.style.transform = `rotate(${((-road / (bikeWidth * 0.115)) * 57.3).toFixed(1)}deg)`;
-      wheel.current.style.opacity = (fast * 0.6).toFixed(2);
+      if (spin.current) spin.current.style.transform = `rotate(${((-road / (bikeWidth * 0.115)) * 57.3).toFixed(1)}deg)`;
+      if (wheel.current) wheel.current.style.opacity = (fast * 0.6).toFixed(2);
       wind.current.style.opacity = (speed > 0 ? fast * 0.85 : 0).toFixed(2);
       beam.current.style.opacity = (fast * 0.7).toFixed(2);
     };
@@ -253,12 +253,12 @@ export default function ScrollRide({
               sizes="(max-width: 700px) 78vw, 620px"
               className="relative block h-full rotate-[4.5deg] w-full max-w-none"
             />
-            <div ref={wheel} className="absolute left-[6.4%] top-[70.6%] h-[22.6%] w-[14.2%] overflow-hidden rounded-[50%] opacity-0">
+            {/* <div ref={wheel} className="absolute left-[6.4%] top-[70.6%] h-[22.6%] w-[14.2%] overflow-hidden rounded-[50%] opacity-0">
               <i
                 ref={spin}
                 className="absolute -inset-[10%] rounded-[50%] bg-[repeating-conic-gradient(rgba(255,255,255,0.55)_0_7deg,rgba(0,0,0,0.55)_16deg_38deg,rgba(255,255,255,0.55)_45deg)] [mask-image:radial-gradient(closest-side,transparent_24%,#000_34%_84%,transparent_92%)]"
               />
-            </div>
+            </div> */}
           </div>
         </div>
 

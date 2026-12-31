@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ON_DARK } from './ProductView';
 import { groupName, priceText } from './products';
+import Link from 'next/link';
 
 const isScooter = (name) => !name.startsWith('E-');
 
@@ -37,9 +38,9 @@ export default function ProductTile({ product, onOpen, whatsappNumber }) {
           {price && <p className="m-0 text-xl font-bold tabular-nums">{priceText(price)}</p>}
         </div>
         <div className="mt-auto grid grid-cols-2 gap-2">
-          <button type="button" aria-haspopup="dialog" aria-label={`Details of the ${name}`} onClick={onOpen} className={`min-h-12 cursor-pointer rounded-full border-2 border-solid border-white/25 bg-transparent px-2 text-base font-bold text-white transition-colors after:absolute after:inset-0 after:rounded-[28px] group-hover:border-[#8DC63F] ${ON_DARK}`}>
+          <Link href="/products/Classic"  aria-label={`Details of the ${name}`}  className={`min-h-12 cursor-pointer inline-flex items-center justify-center rounded-full border-2 border-solid border-white/25 bg-transparent px-2 text-base font-bold text-white transition-colors after:absolute after:inset-0 after:rounded-[28px] group-hover:border-[#8DC63F] ${ON_DARK}`}>
             Details
-          </button>
+          </Link>
           <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" aria-label={`${price ? 'Book' : 'Get the price of'} the ${name} on WhatsApp`} className={`relative z-[1] flex min-h-12 items-center justify-center rounded-full bg-[#8DC63F] px-2 text-base font-bold text-black no-underline transition-colors hover:bg-[#34cf3a] ${ON_DARK}`}>
             {price ? 'Book now' : 'Get price'}
           </a>

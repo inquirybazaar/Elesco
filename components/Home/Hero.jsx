@@ -218,7 +218,7 @@ export default function Hero({ whatsappNumber = '919910426104' }) {
                         className="block h-full w-full max-w-none rotate-3 motion-safe:[clip-path:var(--no-stand)]"
                         style={{ '--no-stand': withoutStand(item) }}
                       />
-                      <MovingWheel item={item} />
+                      {/* <MovingWheel item={item} /> */}
                     </div>
                   ))}
                 </div>
