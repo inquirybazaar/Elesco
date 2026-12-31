@@ -35,8 +35,8 @@ export default function AnimatedHeading({
         opacity: 0,
       });
 
-      // Long headings use a shorter gap, so every heading is readable in about 0.6s.
-      const gap = Math.min(stagger, 0.3 / letters.length);
+      // Long headings use a shorter gap, so every heading is finished in about 1s.
+      const gap = Math.min(stagger, 0.8 / letters.length);
 
       const tl = gsap.timeline({
         delay,
@@ -55,7 +55,7 @@ export default function AnimatedHeading({
           {
             y: "-0.32em",
             opacity: 1,
-            duration: 0.18,
+            duration: 0.24,
             ease: "power2.out",
           },
           position
@@ -65,20 +65,20 @@ export default function AnimatedHeading({
           letter,
           {
             y: "0.035em",
-            duration: 0.12,
+            duration: 0.16,
             ease: "power2.inOut",
           },
-          position + 0.18
+          position + 0.24
         );
 
         tl.to(
           letter,
           {
             y: 0,
-            duration: 0.1,
+            duration: 0.12,
             ease: "power2.out",
           },
-          position + 0.3
+          position + 0.4
         );
       });
     }, heading);
@@ -89,7 +89,7 @@ export default function AnimatedHeading({
   return (
     <Tag
       ref={headingRef}
-      className={className}
+        className={`text-[39px]! ${className}`}
       aria-label={children}
       {...props}
     >

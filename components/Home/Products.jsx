@@ -240,8 +240,8 @@ export default function Products() {
 
          <AnimatedHeading
   as="h2"
-  className="text-[34px] font-bold leading-[1.12]
-  tracking-[-0.035em] text-white sm:text-[39px] "
+  className="text-[39px] font-bold leading-[1.12]
+  tracking-[-0.035em] text-white"
 >
   Explore Our Electric Scooters
 </AnimatedHeading>

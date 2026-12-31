@@ -72,7 +72,7 @@ export default function VisitUs({
         <div className="min-w-0">
           <h2
             id="visit-title"
-            className="m-0 text-[clamp(38px,5.2vw,58px)] font-extrabold leading-[1.02] tracking-[-0.04em]"
+            className="m-0 text-[39px] font-extrabold leading-[1.02] tracking-[-0.04em]"
           >
             <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
               <span data-line className="block">Come and see us</span>

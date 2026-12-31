@@ -67,7 +67,7 @@ export default function FAQSection({
     {/* Heading */}
     <h2
       id={`${id}-heading`}
-      className="m-0 text-[clamp(36px,4.4vw,56px)] font-extrabold leading-[1.02] tracking-[-0.04em] lg:col-start-1 lg:row-start-1"
+      className="m-0 text-[39px] font-extrabold leading-[1.02] tracking-[-0.04em] lg:col-start-1 lg:row-start-1"
     >
       Frequently asked
       <span className="block w-fit bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent">

@@ -10,12 +10,14 @@ import WhyChooseUs from '@/components/Home/WhyChooseUs'
 import RideUpgrade from '@/components/Home/RideUpgrade'
 import ElescoShowcase from '@/components/Home/ElescoShowcase'
 import Hero2 from '@/components/Home/Hero2'
+import Marquee from '@/components/Home/Marquee'
 import ScrollRefresh from '@/components/Layout/ScrollRefresh'
 
 export default function page() {
   return (
     <>
     <Hero2/>
+    <Marquee />
     {/* Swiper reads the clock while it renders, so the slider has to load behind a fallback. */}
     <Suspense fallback={<div className="min-h-[1050px] bg-[#171717]" />}>
       <Products/>

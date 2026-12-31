@@ -170,7 +170,7 @@ export default function ElescoShowcase() {
           </p>
 
           {/* Heading */}
-          <h2 className="m-0 mt-2 text-[32px] font-bold leading-[1.1] tracking-[-0.035em] text-white sm:text-[38px] lg:text-[clamp(40px,3vw,54px)]">
+          <h2 className="m-0 mt-2 text-[39px] font-bold leading-[1.1] tracking-[-0.035em] text-white">
             {item.heading}
           </h2>
 

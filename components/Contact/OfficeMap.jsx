@@ -70,7 +70,7 @@ export default function OfficeMap({ chosen, onChoose }) {
             <h2
               id="map-title"
               data-rise
-              className="m-0 mt-5 text-balance text-[clamp(36px,4.8vw,70px)] font-extrabold leading-[1.04] tracking-[-0.04em]"
+              className="m-0 mt-5 text-balance text-[39px] font-extrabold leading-[1.04] tracking-[-0.04em]"
             >
               Find us on the map
             </h2>

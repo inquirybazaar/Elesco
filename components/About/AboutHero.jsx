@@ -44,7 +44,7 @@ export default function AboutHero() {
   {/* Hero Heading */}
   <h1
     id="hero-title"
-    className="m-0 text-[clamp(44px,5.3vw,82px)] font-extrabold leading-[1.02] tracking-[-0.055em]"
+    className="m-0 text-[39px] font-extrabold leading-[1.02] tracking-[-0.04em]"
   >
     {[
       {
@@ -63,7 +63,7 @@ export default function AboutHero() {
     ].map((line) => (
       <span
         key={line.text}
-        className="-mb-[0.32em] block overflow-hidden pb-[0.18em]"
+        className="-mb-[0.14em] block overflow-hidden pb-[0.18em]"
       >
         <span data-word className={`block ${line.style}`}>
           {line.text}

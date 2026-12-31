@@ -38,7 +38,7 @@ export default function Recommended({ whatsappNumber = '919910426104' }) {
     <section aria-labelledby="picks-title" className="overflow-hidden bg-[#050805] text-white">
       <div className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
         <div className="mb-6 flex items-end justify-between gap-6">
-          <h2 id="picks-title" className="m-0 text-balance text-[clamp(32px,4.2vw,56px)] font-bold leading-[1.05] tracking-[-0.035em]">Good ones to start with</h2>
+          <h2 id="picks-title" className="m-0 text-balance text-[39px] font-bold leading-[1.05] tracking-[-0.035em]">Good ones to start with</h2>
           <div className="flex shrink-0 gap-2">
             <RoundButton label="Previous models" path={ARROW_LEFT} disabled={ends.start} onClick={() => slide(-1)} className={arrow} />
             <RoundButton label="More models" path={ARROW_RIGHT} disabled={ends.end} onClick={() => slide(1)} className={arrow} />

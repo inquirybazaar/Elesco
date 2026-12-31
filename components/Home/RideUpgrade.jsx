@@ -222,7 +222,7 @@ export default function RideUpgrade({
   as="h2"
   id="upgrade-title"
   stagger={0.025}
-  className="m-0 mt-3 text-balance text-[clamp(34px,4vw,58px)] font-bold leading-[1.12] tracking-[-0.035em] text-white"
+  className="m-0 mt-3 text-balance text-[39px] font-bold leading-[1.12] tracking-[-0.035em] text-white"
 >
   Go Electric with Elesco
 </AnimatedHeading>

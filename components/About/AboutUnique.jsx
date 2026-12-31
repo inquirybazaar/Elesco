@@ -36,7 +36,7 @@ export default function AboutUnique({ whatsappNumber = '919910426104' }) {
   return (
     <section ref={root} aria-labelledby="unique-title" className="bg-[#050805] px-3 pb-16 text-white sm:px-5 lg:pb-12">
       <div className="mx-auto max-w-[1360px] rounded-[28px] border border-solid border-[#19FF66]/20 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(25,255,102,0.16),transparent),linear-gradient(135deg,#102219_0%,#0D1710_100%)] px-4 py-14 sm:px-8 lg:rounded-[40px] lg:px-14 lg:py-20">
-        <h2 id="unique-title" className="m-0 text-center text-[clamp(34px,5vw,66px)] leading-[1.04] tracking-[-0.04em]">
+        <h2 id="unique-title" className="m-0 text-center text-[39px] leading-[1.04] tracking-[-0.04em]">
           <span className="block overflow-hidden pb-[0.12em]"><span data-line className="block font-normal">The things</span></span>{' '}
           <span className="-mt-[0.12em] block overflow-hidden pb-[0.14em]"><span data-line className="mx-auto block w-fit px-[0.05em] font-extrabold bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent">that make us different</span></span>
         </h2>

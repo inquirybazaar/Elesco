@@ -63,7 +63,7 @@ export default function BlogList() {
     <section ref={root} id="top" aria-labelledby="blogs-title" className="overflow-x-clip bg-[#090B09] text-white">
       <div className="mx-auto max-w-[1280px] px-5 pb-16 pt-12 sm:px-8 lg:px-12 lg:pb-24 lg:pt-16">
         <div data-enter className={`grid items-end gap-x-12 gap-y-7 lg:grid-cols-[1.5fr_1fr] ${ENTERS}`}>
-          <h1 id="blogs-title" className="m-0 text-[clamp(44px,7.4vw,74px)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+          <h1 id="blogs-title" className="m-0 text-[39px] font-extrabold leading-[0.98] tracking-[-0.05em]">
             <span className="-mb-[0.14em] block overflow-hidden pb-[0.18em]"><span data-word className="block">Read before </span></span>
             <span className="block overflow-hidden pb-[0.18em]"><span data-word className="block text-[#8DC63F]">you ride</span></span>
           </h1>

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
-// Theme: black, #8DC63F and #34cf3a.
+// Theme: black, with the green gradient #A5FA00, #62E824, #19FF66 used across the site.
 const RIDING_DAYS = 30; // per month
 const PERIODS = [1, 3, 5]; // years
 
@@ -12,7 +12,7 @@ const FIELDS = [
   { key: 'mileage', label: 'My petrol scooter gives', name: 'Petrol scooter mileage', min: 25, max: 70, step: 1, before: '', after: ' km/l' },
 ];
 
-const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black';
+const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white';
 const WIDE = '';
 
 const number = (n) => Math.round(n).toLocaleString('en-IN');
@@ -74,7 +74,7 @@ function StepButton({ label, path, disabled, onClick }) {
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className={`flex size-11 shrink-0 cursor-pointer items-center justify-center border-2 border-solid border-black bg-transparent text-black transition-colors hover:bg-black hover:text-[#8DC63F] disabled:pointer-events-none disabled:opacity-30 ${FOCUS}`}
+      className={`flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-solid border-[#19FF66]/50 bg-transparent text-[#19FF66] transition-colors hover:bg-[#19FF66] hover:text-black disabled:pointer-events-none disabled:opacity-30 ${FOCUS}`}
     >
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.5"><path d={path} /></svg>
     </button>
@@ -89,7 +89,7 @@ function TapeField({ field, value, onChange }) {
   const progress = ((value - min) / (max - min)) * 100;
 
   return (
-    <div className="border-0 border-t-2 border-solid border-black pb-7 pt-5">
+    <div className="border-0 border-t border-solid border-[#19FF66]/20 pb-7 pt-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <label htmlFor={id} className="text-lg font-medium lg:text-xl">{label}</label>
         <div className="flex items-center gap-1 max-sm:w-full max-sm:justify-between">
@@ -105,10 +105,10 @@ function TapeField({ field, value, onChange }) {
       <div className="relative mt-4 flex h-11 items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-3.5 right-3.5 h-3 overflow-hidden rounded-full bg-black/20 ring-1 ring-inset ring-black/5"
+          className="pointer-events-none absolute left-3.5 right-3.5 h-3 overflow-hidden rounded-full bg-[#14532b]/70 ring-1 ring-inset ring-[#19FF66]/15"
         >
           <div
-            className="h-full rounded-full bg-black"
+            className="h-full rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)]"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -125,13 +125,13 @@ function TapeField({ field, value, onChange }) {
           className="absolute inset-0 m-0 block h-11 w-full cursor-grab appearance-none bg-transparent outline-none active:cursor-grabbing
             [&::-webkit-slider-runnable-track]:h-3 [&::-webkit-slider-runnable-track]:bg-transparent
             [&::-moz-range-track]:h-3 [&::-moz-range-track]:bg-transparent
-            [&::-webkit-slider-thumb]:-mt-2 [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-black [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_3px_8px_rgba(0,0,0,0.18)]
-            [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:w-7 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-black [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-[0_3px_8px_rgba(0,0,0,0.18)]
+            [&::-webkit-slider-thumb]:-mt-2 [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-[#19FF66] [&::-webkit-slider-thumb]:bg-[#050805] [&::-webkit-slider-thumb]:shadow-[0_0_14px_rgba(25,255,102,0.45)]
+            [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:w-7 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[#19FF66] [&::-moz-range-thumb]:bg-[#050805] [&::-moz-range-thumb]:shadow-[0_0_14px_rgba(25,255,102,0.45)]
             focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-white/80
             focus-visible:[&::-moz-range-thumb]:ring-4 focus-visible:[&::-moz-range-thumb]:ring-white/80"
         />
       </div>
-      <div aria-hidden="true" className="mt-1.5 flex justify-between text-[15px] font-medium tabular-nums">
+      <div aria-hidden="true" className="mt-1.5 flex justify-between text-[15px] font-medium text-neutral-400 tabular-nums">
         <span>{text(min)}</span>
         <span>{text(max)}</span>
       </div>
@@ -144,7 +144,7 @@ function BillLine({ label, detail, amount }) {
     <div className="flex items-start justify-between gap-2">
       <dt>
         <span className="block text-lg font-bold leading-tight">{label}</span>
-        <span className="mt-1 block text-[15px] text-neutral-600">{detail}</span>
+        <span className="mt-1 block text-[15px] text-neutral-400">{detail}</span>
       </dt>
       <dd className={`m-0 whitespace-nowrap text-xl font-bold tabular-nums ${WIDE}`}>{amount}</dd>
     </div>
@@ -175,11 +175,11 @@ export default function SavingsCalculator({ costPerKm = 0.15, whatsappNumber = '
     'Please send me a scooter price.';
 
   return (
-    <section id="savings" aria-labelledby="savings-title" className="bg-[#8DC63F] leading-normal text-black">
+    <section id="savings" aria-labelledby="savings-title" className="bg-[radial-gradient(ellipse_45%_60%_at_80%_45%,rgba(25,255,102,0.16),transparent),linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] leading-normal text-white">
       <div className="mx-auto grid max-w-[1280px] gap-x-20 gap-y-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:px-12 lg:py-24">
         <div className="min-w-0">
-          <h2 id="savings-title" className="m-0 text-balance text-[clamp(38px,5.2vw,52px)] font-extrabold leading-none tracking-[-0.035em]">
-            What would you save on petrol?
+          <h2 id="savings-title" className="m-0 text-balance text-[39px] font-extrabold leading-none tracking-[-0.035em]">
+            What would you <span className="bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] bg-clip-text text-transparent">save on petrol?</span>
           </h2>
 
           <div className="mt-10 lg:mt-12">
@@ -194,29 +194,29 @@ export default function SavingsCalculator({ costPerKm = 0.15, whatsappNumber = '
           </div>
 
           {/* On phones the receipt sits below the sliders, so keep the total in view while dragging. */}
-          <div aria-hidden="true" className="sticky bottom-0 z-10 -mx-5 flex items-center justify-between gap-4 bg-black px-5 py-3.5 text-white sm:-mx-8 sm:px-8 lg:hidden">
+          <div aria-hidden="true" className="sticky bottom-0 z-10 -mx-5 flex items-center justify-between gap-4 border-0 border-t border-solid border-[#19FF66]/25 bg-[#050805] px-5 py-3.5 text-white sm:-mx-8 sm:px-8 lg:hidden">
             <span className="whitespace-nowrap font-medium">Saved in {yearsText(years)}</span>
-            <span className={`text-2xl font-extrabold tabular-nums text-[#34cf3a] ${WIDE}`}>{rupees(shownSaved)}</span>
+            <span className={`text-2xl font-extrabold tabular-nums text-[#19FF66] ${WIDE}`}>{rupees(shownSaved)}</span>
           </div>
         </div>
 
         <div className="mx-auto w-full min-w-0 max-w-[520px] lg:sticky lg:top-24 lg:self-start">
-          <div aria-hidden="true" className="h-6 rounded-full bg-black" />
+          <div aria-hidden="true" className="h-6 rounded-full border border-solid border-[#19FF66]/40 bg-[#050805] shadow-[0_0_30px_rgba(25,255,102,0.25)]" />
           <div ref={slot} className="-mt-3 overflow-hidden px-2.5 sm:px-6">
             <div ref={paper}>
-              <div className="bg-white pt-5 [container-type:inline-size]">
+              <div className="bg-[#13261A] pt-5 [container-type:inline-size]">
                 <div className="px-5 sm:px-8">
                   <h3 className="m-0 text-2xl font-extrabold tracking-[-0.02em]">Your savings receipt</h3>
 
-                  <div role="group" aria-label="Savings period" className="mt-3 grid grid-cols-3 border-2 border-solid border-black">
+                  <div role="group" aria-label="Savings period" className="mt-3 grid grid-cols-3 gap-1 rounded-full border border-solid border-[#19FF66]/30 bg-[#050805] p-1">
                     {PERIODS.map((n) => (
                       <button
                         key={n}
                         type="button"
                         aria-pressed={years === n}
                         onClick={() => setYears(n)}
-                        className={`min-h-10 cursor-pointer whitespace-nowrap border-0 px-1 text-base font-bold transition-colors ${
-                          years === n ? 'bg-black text-white' : 'bg-white text-black hover:bg-neutral-200'
+                        className={`min-h-10 cursor-pointer rounded-full whitespace-nowrap border-0 px-1 text-base font-bold transition-colors ${
+                          years === n ? 'bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black' : 'bg-transparent text-white hover:text-[#19FF66]'
                         } ${FOCUS}`}
                       >
                         {n === 1 ? '1 year' : `${n} years`}
@@ -230,7 +230,7 @@ export default function SavingsCalculator({ costPerKm = 0.15, whatsappNumber = '
                   </dl>
                 </div>
 
-                <div className="bg-[#34cf3a] px-5 py-4 sm:px-8">
+                <div className="bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-5 py-4 text-black sm:px-8">
                   <p aria-hidden="true" className="m-0 text-lg font-bold">You save in {yearsText(years)}</p>
                   <p aria-hidden="true" className={`mb-0 mt-2 whitespace-nowrap text-[clamp(28px,13.4cqw,72px)] font-extrabold leading-none tracking-[-0.045em] tabular-nums ${WIDE}`}>
                     {rupees(shownSaved)}
@@ -243,17 +243,17 @@ export default function SavingsCalculator({ costPerKm = 0.15, whatsappNumber = '
                     href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex min-h-14 items-center justify-center bg-black px-4 py-3 text-center text-lg font-bold text-white no-underline transition-colors hover:text-[#34cf3a] ${FOCUS}`}
+                    className={`flex min-h-14 items-center justify-center rounded-full border border-solid border-[#19FF66]/60 bg-[#050805] px-4 py-3 text-center text-lg font-bold text-[#19FF66] no-underline transition-colors hover:bg-[#19FF66] hover:text-black ${FOCUS}`}
                   >
                     Get a scooter price on WhatsApp
                   </a>
-                  <p className="mb-0 mt-4 text-[15px] text-neutral-600">
+                  <p className="mb-0 mt-4 text-[15px] text-neutral-400">
                     Estimate for {RIDING_DAYS} riding days a month. Counts petrol and charging only.
                   </p>
                 </div>
               </div>
               {/* Torn edge */}
-              <div aria-hidden="true" className="h-3 bg-[linear-gradient(135deg,#fff_50%,transparent_50%),linear-gradient(225deg,#fff_50%,transparent_50%)] bg-[length:24px_12px]" />
+              <div aria-hidden="true" className="h-3 bg-[linear-gradient(135deg,#13261A_50%,transparent_50%),linear-gradient(225deg,#13261A_50%,transparent_50%)] bg-[length:24px_12px]" />
             </div>
           </div>
         </div>

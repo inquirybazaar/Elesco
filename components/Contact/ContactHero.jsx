@@ -280,7 +280,7 @@ export default function ContactHero({
             <h1
               id={`${id}-title`}
               data-enter
-              className={`m-0 text-[clamp(42px,5.6vw,76px)] font-extrabold leading-[1.02] tracking-[-0.045em] ${ENTERS}`}
+              className={`m-0 text-[39px] font-extrabold leading-[1.02] tracking-[-0.045em] ${ENTERS}`}
             >
               <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
                 <span data-line className="block">Get in touch</span>

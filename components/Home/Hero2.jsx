@@ -323,13 +323,13 @@ export default function Hero2() {
 
               {/* Heading */}
 
-              <h1 className="hero-heading  m-0 mt-3 max-w-[14em] text-balance text-[clamp(35px,3.7vw,70px)] md:max-lg:text-[39px] font-bold leading-[1.04] tracking-[-0.045em] text-white ">
+              <h1 className="hero-heading  m-0 mt-3 max-w-[14em]  text-[39px] font-bold leading-[1.04] tracking-[-0.045em] text-white ">
                 {currentSlide.title}
               </h1>
 
               {/* Description */}
 
-              <p className="hero-description m-0 mt-5 max-w-[56ch] text-[17px] leading-relaxed text-neutral-300 ">
+              <p className="hero-description m-0 mt-5 max-w-[56ch] text-[16px] leading-relaxed text-neutral-300 ">
                 {currentSlide.description}
               </p>
             </div>

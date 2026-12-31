@@ -118,7 +118,7 @@ const METRO = strip(640, 150, `<g fill="#1b3626"><path d="M0 34h640v15H0Z"/><pat
 const ROAD = strip(144, 6, '<path fill="#fff" d="M0 0h72v6H0Z"/>');
 
 const WRAP = 'mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12';
-const HEADING = 'm-0 text-balance text-[clamp(38px,4.2vw,56px)] font-extrabold leading-[1.02] tracking-[-0.04em]';
+const HEADING = 'm-0 text-balance text-[39px] font-extrabold leading-[1.02] tracking-[-0.04em]';
 const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px]';
 const ON_DARK = `${FOCUS} focus-visible:outline-white`;
 const BUTTON = 'inline-flex min-h-14 items-center justify-center rounded-full px-7 text-center text-base font-bold no-underline transition-colors';
@@ -279,7 +279,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
                         {/* Product Heading */}
                         <h1
                             id="product-title"
-                            className="m-0 text-[clamp(48px,6.4vw,88px)] font-extrabold leading-[0.95] tracking-[-0.05em]"
+                            className="m-0 text-[39px] font-extrabold leading-[0.95] tracking-[-0.05em]"
                         >
                             G Classic
                         </h1>
@@ -619,7 +619,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
           5–6 km
         </span>
 
-        <span className="mt-5 block max-w-[520px] text-[clamp(28px,2.6vw,42px)] font-bold leading-[1.2] tracking-[-0.035em] text-white">
+        <span className="mt-5 block max-w-[520px] text-[39px] font-bold leading-[1.2] tracking-[-0.035em] text-white">
           Kept in Reserve for the Ride Home
         </span>
       </h2>
@@ -811,7 +811,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
 
       <h2
         id="specs-title"
-        className="m-0 mt-3 text-[clamp(34px,3.5vw,52px)] font-bold leading-[1.15] tracking-[-0.035em] text-white"
+        className="m-0 mt-3 text-[39px] font-bold leading-[1.15] tracking-[-0.035em] text-white"
       >
         Product Specifications
       </h2>
@@ -937,7 +937,7 @@ export default function SingleProduct({ whatsappNumber = '919910426104', phone =
         {/* Heading */}
         <h2
           id="more-title"
-          className="m-0 mt-4 max-w-[650px] text-balance text-[34px] font-bold leading-[1.3] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[44px] xl:text-[50px]"
+          className="m-0 mt-4 max-w-[650px] text-balance text-[39px] font-bold leading-[1.3] tracking-[-0.025em] text-white"
         >
           Book Your E-Scooter Ride
           <br className="hidden xl:block" />

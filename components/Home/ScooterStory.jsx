@@ -451,7 +451,7 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
               <div className="flex flex-col gap-[clamp(12px,2.4cqh,24px)] lg:flex-row lg:items-start lg:justify-between lg:gap-10">
                 <div className="lg:max-w-[min(29cqw,420px)]">
                   <p className="m-0 mt-16 w-fit lg:mt-40 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] bg-clip-text text-transparent text-[clamp(20px,3.4cqh,30px)] font-bold leading-none">.0{i}</p>
-                  <h3 className="m-0 mt-2 text-balance text-[clamp(28px,min(6.4cqh,4.4cqw),58px)] font-extrabold leading-[0.98] tracking-[-0.03em] max-lg:text-[clamp(26px,4.6cqh,44px)]">{item.title}</h3>
+                  <h3 className="m-0 mt-2 text-balance text-[clamp(28px,min(6.4cqh,4.4cqw),39px)] font-extrabold leading-[0.98] tracking-[-0.03em] max-lg:text-[clamp(26px,4.6cqh,39px)]">{item.title}</h3>
                   <p className="m-0 mt-3 max-w-[37ch] text-[clamp(16px,2.1cqh,19px)] leading-snug text-neutral-300 max-lg:max-w-[44ch] [@media(max-height:620px)]:hidden">{item.text}</p>
                 </div>
                 {item.specs && (

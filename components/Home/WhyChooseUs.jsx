@@ -195,7 +195,7 @@ export default function WhyChooseUs() {
           id="why-title"
           stagger={0.025}
           delay={0.1}
-          className="m-0 mt-5 text-balance text-[clamp(38px,5.2vw,64px)] font-bold leading-[1.04] tracking-[-0.035em] [&>span:last-child]:text-[#19FF66]"
+          className="m-0 mt-5 text-balance text-[39px] font-bold leading-[1.04] tracking-[-0.035em] [&>span:last-child]:text-[#19FF66]"
         >
           Four good reasons to ride an Elesco
         </AnimatedHeading>
