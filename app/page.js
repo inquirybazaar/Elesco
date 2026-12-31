@@ -10,6 +10,7 @@ import WhyChooseUs from '@/components/Home/WhyChooseUs'
 import RideUpgrade from '@/components/Home/RideUpgrade'
 import ElescoShowcase from '@/components/Home/ElescoShowcase'
 import Hero2 from '@/components/Home/Hero2'
+import ScrollRefresh from '@/components/Layout/ScrollRefresh'
 
 export default function page() {
   return (
@@ -27,6 +28,7 @@ export default function page() {
     <ElescoShowcase />
     <Testimonials />
     <FAQSection />
+    <ScrollRefresh />
     </>
   )
 }

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import "swiper/css";
+import AnimatedHeading from "../Layout/AnimatedHeading";
 
 // ==========================================
 // PRODUCT DATA
@@ -214,7 +215,7 @@ export default function Products() {
   return (
     <section
       aria-labelledby="elesco-products-heading"
-      className="relative overflow-hidden bg-[#171717] py-14 text-white md:py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#171717] py-14 text-white md:py-12"
     >
       {/* Background Glow */}
 
@@ -230,24 +231,22 @@ export default function Products() {
           <div className="mb-4 inline-flex items-center gap-3">
             <span className="h-px w-9 bg-[#8DC63F]" />
 
-            <span className="text-xs font-semibold uppercase tracking-[3px] text-[#8DC63F] md:text-sm">
-              Our Products
-            </span>
+          <span className="inline-block bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] bg-clip-text text-xs font-semibold uppercase tracking-[3px] text-transparent md:text-sm">
+  Our Products
+</span>
 
             <span className="h-px w-9 bg-[#8DC63F]" />
           </div>
 
-          <h2
-            id="elesco-products-heading"
-            className="text-[34px] font-bold leading-[1.12] tracking-[-0.035em] text-white sm:text-[44px] lg:text-[54px]"
-          >
-            Explore Our{" "}
-            <span className="text-[#8DC63F]">
-              Electric Scooters
-            </span>
-          </h2>
+         <AnimatedHeading
+  as="h2"
+  className="text-[34px] font-bold leading-[1.12]
+  tracking-[-0.035em] text-white sm:text-[39px] "
+>
+  Explore Our Electric Scooters
+</AnimatedHeading>
 
-          <p className="mx-auto mt-5 max-w-[550px] text-[15px] leading-7 text-white/60 md:text-[17px]">
+          <p className="mx-auto mt-5 max-w-[550px] text-[15px] leading-6 text-white/60 md:text-[17px]">
             Discover the Elesco electric scooter range, designed
             for everyday comfort, efficient performance and
             smarter urban mobility.

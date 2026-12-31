@@ -63,8 +63,8 @@ export default function ElescoShowcase() {
 
   useGSAP(() => {
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-stage]", { y: 80, scale: 0.95, autoAlpha: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 75%", once: true } });
-      gsap.from("[data-card]", { y: 60, autoAlpha: 0, duration: 0.8, stagger: 0.09, ease: "power3.out", scrollTrigger: { trigger: "[data-cards]", start: "top 92%", once: true } });
+      gsap.from("[data-stage]", { y: 40, scale: 0.97, autoAlpha: 0, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top bottom", once: true } });
+      gsap.from("[data-card]", { y: 32, autoAlpha: 0, duration: 0.5, stagger: 0.05, ease: "power3.out", scrollTrigger: { trigger: "[data-cards]", start: "top bottom", once: true } });
     });
   }, { scope: root });
 

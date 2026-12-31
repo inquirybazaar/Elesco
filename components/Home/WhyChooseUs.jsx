@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Archivo } from 'next/font/google';
 import Icon from '../Layout/Icon';
+import AnimatedHeading from '../Layout/AnimatedHeading';
 
 // Dark Elesco theme: near-black surfaces, #8DC63F and #34cf3a accents.
 const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
@@ -173,77 +174,207 @@ export default function WhyChooseUs() {
   const active = pointed ?? reached;
 
   return (
-    <section id="why-us" aria-labelledby="why-title" className={`${archivo.className} overflow-x-clip bg-[#090B09] leading-normal text-white`}>
-      <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
-          <div className="max-w-[680px]">
-            <p className="m-0 inline-block rounded-full bg-[#8DC63F] px-4 py-1 text-[15px] font-bold text-black">Why choose us</p>
-            <h2 id="why-title" className="m-0 mt-5 text-balance text-[clamp(38px,5.2vw,64px)] font-bold leading-[1.04] tracking-[-0.035em] [font-stretch:106%]">
-              Four good reasons to ride an <span className="text-[#8DC63F]">Elesco</span>
-            </h2>
-            <p className="m-0 mt-5 max-w-[46ch] text-lg text-neutral-400">Cheap to run, easy to charge and built in Delhi for everyday Indian roads.</p>
-          </div>
+   <section
+  id="why-us"
+  aria-labelledby="why-title"
+  className={`${archivo.className} relative isolate overflow-hidden bg-[linear-gradient(135deg,#050805_0%,#09150D_50%,#050805_100%)] leading-normal text-white`}
+>
+  {/* Background Gradient */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(25,255,102,0.13)_0%,transparent_48%),radial-gradient(ellipse_at_bottom_left,rgba(25,255,102,0.09)_0%,transparent_45%)]"
+  />
 
-          <div className="flex w-full items-end gap-2 sm:w-auto">
-            <p className="m-0 flex h-[84px] flex-1 flex-col justify-end rounded-2xl border border-[#303730] bg-[#171B17] p-4 leading-tight text-white sm:w-[150px] sm:flex-none">
-              <strong className="text-xl tabular-nums">2007</strong>
-              <span className="text-[15px] text-neutral-400">Started in Delhi</span>
-            </p>
-            <p className="m-0 flex h-[168px] flex-1 flex-col justify-end rounded-2xl bg-[#8DC63F] p-4 leading-tight text-black sm:w-[180px] sm:flex-none">
-              <strong className="text-[28px] tabular-nums tracking-[-0.02em]">2,50,000+</strong>
-              <span className="text-[15px]">Vehicles made so far</span>
-            </p>
-          </div>
-        </div>
+  <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+    <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
+      {/* Heading */}
+      <div className="max-w-[680px]">
+        <p className="m-0 inline-block rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] px-4 py-1 text-[15px] font-bold text-black">
+          Why choose us
+        </p>
 
-        <div ref={stage} className="relative mt-14 lg:mt-20">
-          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            {routes.map(({ d, endX, endY }, i) => (
-              <g key={i}>
-                <path d={d} stroke="#414C41" strokeDasharray="6 8" />
-                <path ref={(el) => { lines.current[i] = el; }} d={d} pathLength="1" stroke="#34cf3a" strokeDasharray="1 1" style={{ strokeDashoffset: 1 }} strokeLinecap="butt" />
-                <path d={`M${endX - 7} ${endY - 8}L${endX} ${endY}L${endX + 7} ${endY - 8}`} stroke={reached > i ? '#34cf3a' : '#414C41'} className="transition-[stroke] duration-300" />
-              </g>
-            ))}
-            <g ref={rider} style={{ opacity: 0 }} className="transition-opacity duration-200">
-              <circle r="17" fill="#8DC63F" stroke="#101510" strokeWidth="2" />
-              <path d={BOLT} fill="#101510" transform="translate(-9.6 -9.6) scale(0.8)" />
-            </g>
-          </svg>
+        <AnimatedHeading
+          as="h2"
+          id="why-title"
+          stagger={0.025}
+          delay={0.1}
+          className="m-0 mt-5 text-balance text-[clamp(38px,5.2vw,64px)] font-bold leading-[1.04] tracking-[-0.035em] [font-stretch:106%] [&>span:last-child]:text-[#19FF66]"
+        >
+          Four good reasons to ride an Elesco
+        </AnimatedHeading>
 
-          <ul className="m-0 list-none p-0 max-lg:flex max-lg:flex-col max-lg:gap-14">
-            {REASONS.map(({ title, tag, icon, text, Visual, place }, i) => {
-              const current = active === i;
-              const on = i <= reached || current;
-              return (
-                <li
-                  key={title}
-                  ref={(el) => { cards.current[i] = el; }}
-                  onPointerEnter={() => setPointed(i)}
-                  onPointerLeave={() => setPointed(null)}
-                  className={`flex min-h-[248px] gap-4 rounded-[28px] border p-4 transition-[background-color,border-color,box-shadow] duration-500 motion-reduce:transition-none sm:gap-5 lg:w-[38%] ${place} ${
-                    current ? 'border-[#8DC63F]/50 bg-[#172313] shadow-[0_20px_55px_-24px_rgba(141,198,63,0.22)]' : 'border-[#2B322B] bg-[#151915]'
+        <p className="m-0 mt-5 max-w-[46ch] text-lg text-neutral-400">
+          Cheap to run, easy to charge and built in Delhi for everyday
+          Indian roads.
+        </p>
+      </div>
+
+      {/* Statistics */}
+      <div className="flex w-full items-end gap-2 sm:w-auto">
+        <p className="m-0 flex h-[84px] flex-1 flex-col justify-end rounded-2xl border border-[#19FF66]/15 bg-[linear-gradient(145deg,#17231B_0%,#101612_100%)] p-4 leading-tight text-white sm:w-[150px] sm:flex-none">
+          <strong className="text-xl tabular-nums">2007</strong>
+
+          <span className="text-[15px] text-neutral-400">
+            Started in Delhi
+          </span>
+        </p>
+
+        <p className="m-0 flex h-[168px] flex-1 flex-col justify-end rounded-2xl bg-[linear-gradient(135deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] p-4 leading-tight text-black shadow-[0_15px_50px_-20px_rgba(25,255,102,0.35)] sm:w-[180px] sm:flex-none">
+          <strong className="text-[28px] tabular-nums tracking-[-0.02em]">
+            2,50,000+
+          </strong>
+
+          <span className="text-[15px]">
+            Vehicles made so far
+          </span>
+        </p>
+      </div>
+    </div>
+
+    {/* Animation Stage */}
+    <div ref={stage} className="relative mt-14 lg:mt-20">
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        fill="none"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {routes.map(({ d, endX, endY }, i) => (
+          <g key={i}>
+            {/* Inactive Route */}
+            <path
+              d={d}
+              stroke="#34483A"
+              strokeDasharray="6 8"
+            />
+
+            {/* Animated Route */}
+            <path
+              ref={(el) => {
+                lines.current[i] = el;
+              }}
+              d={d}
+              pathLength="1"
+              stroke="#19FF66"
+              strokeDasharray="1 1"
+              style={{ strokeDashoffset: 1 }}
+              strokeLinecap="butt"
+            />
+
+            {/* Route Arrow */}
+            <path
+              d={`M${endX - 7} ${endY - 8}L${endX} ${endY}L${
+                endX + 7
+              } ${endY - 8}`}
+              stroke={reached > i ? "#19FF66" : "#34483A"}
+              className="transition-[stroke] duration-300"
+            />
+          </g>
+        ))}
+
+        {/* Moving Electric Bolt */}
+        <g
+          ref={rider}
+          style={{ opacity: 0 }}
+          className="transition-opacity duration-200"
+        >
+          <circle
+            r="17"
+            fill="#19FF66"
+            stroke="#101510"
+            strokeWidth="2"
+            className="drop-shadow-[0_0_8px_rgba(25,255,102,0.45)]"
+          />
+
+          <path
+            d={BOLT}
+            fill="#101510"
+            transform="translate(-9.6 -9.6) scale(0.8)"
+          />
+        </g>
+      </svg>
+
+      {/* Reason Cards */}
+      <ul className="m-0 list-none p-0 max-lg:flex max-lg:flex-col max-lg:gap-14">
+        {REASONS.map(
+          ({ title, tag, icon, text, Visual, place }, i) => {
+            const current = active === i;
+            const on = i <= reached || current;
+
+            return (
+              <li
+                key={title}
+                ref={(el) => {
+                  cards.current[i] = el;
+                }}
+                onPointerEnter={() => setPointed(i)}
+                onPointerLeave={() => setPointed(null)}
+                className={`relative isolate flex min-h-[248px] gap-4 overflow-hidden rounded-[28px] border p-4 transition-[background-color,border-color,box-shadow] duration-500 motion-reduce:transition-none sm:gap-5 lg:w-[38%] ${place} ${
+                  current
+                    ? "border-[#19FF66]/50 bg-[#102719] shadow-[0_20px_55px_-24px_rgba(25,255,102,0.28)]"
+                    : "border-[#28382E] bg-[#111813]"
+                }`}
+              >
+                {/* Card Background Gradient */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(25,255,102,0.12)_0%,rgba(25,255,102,0.02)_60%,transparent_100%)] transition-opacity duration-500 ${
+                    current ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+
+                {/* Vertical Tag */}
+                <div
+                  className={`flex w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 motion-reduce:transition-none ${
+                    current
+                      ? "bg-[linear-gradient(180deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black"
+                      : "bg-[#202E25] text-neutral-300"
                   }`}
                 >
-                  <div className={`flex w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 motion-reduce:transition-none ${current ? 'bg-[#8DC63F] text-black' : 'bg-[#262D26] text-neutral-300'}`}>
-                    <span className="rotate-180 whitespace-nowrap text-[15px] font-bold [writing-mode:vertical-rl]">{tag}</span>
+                  <span className="rotate-180 whitespace-nowrap text-[15px] font-bold [writing-mode:vertical-rl]">
+                    {tag}
+                  </span>
+                </div>
+
+                {/* Card Content */}
+                <div className="flex min-w-0 flex-1 flex-col py-1 pr-1">
+                  <div className="flex items-center gap-3">
+                    {/* Icon */}
+                    <span
+                      className={`flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 motion-reduce:transition-none ${
+                        current
+                          ? "bg-[linear-gradient(135deg,#A5FA00_0%,#62E824_45%,#19FF66_100%)] text-black shadow-[0_0_20px_rgba(25,255,102,0.2)]"
+                          : "bg-[#202E25] text-[#19FF66]"
+                      }`}
+                    >
+                      <Icon path={icon} size={22} />
+                    </span>
+
+                    {/* Card Title */}
+                    <h3 className="m-0 text-[clamp(21px,2vw,26px)] font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">
+                      {title}
+                    </h3>
                   </div>
-                  <div className="flex min-w-0 flex-1 flex-col py-1 pr-1">
-                    <div className="flex items-center gap-3">
-                      <span className={`flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 motion-reduce:transition-none ${current ? 'bg-[#8DC63F] text-black' : 'bg-[#262D26] text-[#8DC63F]'}`}>
-                        <Icon path={icon} size={22} />
-                      </span>
-                      <h3 className="m-0 text-[clamp(21px,2vw,26px)] font-bold leading-tight tracking-[-0.02em] [font-stretch:106%]">{title}</h3>
-                    </div>
-                    <p className="m-0 mb-5 mt-3 text-base leading-relaxed text-neutral-300">{text}</p>
-                    <div className="mt-auto"><Visual on={on} /></div>
+
+                  {/* Description */}
+                  <p className="m-0 mb-5 mt-3 text-base leading-relaxed text-neutral-300">
+                    {text}
+                  </p>
+
+                  {/* Animated Visual */}
+                  <div className="mt-auto">
+                    <Visual on={on} />
                   </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-    </section>
+                </div>
+              </li>
+            );
+          }
+        )}
+      </ul>
+    </div>
+  </div>
+</section>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Archivo } from 'next/font/google';
 
-// Theme: black, #8DC63F and #34cf3a. The pale greens are #8DC63F mixed with white.
+// Theme: black, with the green gradient #A5FA00, #62E824, #0AC652 used across the home page.
 const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' });
 
 const CHAPTERS = [
@@ -276,7 +276,7 @@ const PHOTO_PLACE = {
   width: percent(1025, STAGE.width),
 };
 
-const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-black';
+const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white';
 
 // Lines that rush past while it rides: height on the ground, length, speed and starting point.
 const STREAKS = [[4, 26, 1.5, 0], [9, 14, 1.15, 0.45], [1.5, 34, 1.9, 0.7], [11.5, 9, 0.95, 0.2], [6.5, 18, 1.3, 0.85]];
@@ -421,13 +421,14 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
   const message = 'Hello Elesco, please send me the price of the G Classic in white and orange.';
 
   return (
-    <section ref={section} aria-labelledby="story-title" style={{ height: `${SCREENS * 100 + 100}svh` }} className={`${archivo.className} relative bg-[#d9ecbd] leading-normal text-black`}>
-      <div ref={stage} style={{ top: headerHeight, height: `calc(100svh - ${headerHeight}px)` }} className="sticky overflow-hidden bg-[linear-gradient(180deg,#8DC63F_0%,#b9dc87_34%,#eef6e2_66%,#cfe6ad_72%,#b4d980_100%)] [container-type:size]">
-        <div ref={clouds} aria-hidden="true" className="absolute inset-y-0 -left-[35%] w-[150%] bg-[radial-gradient(28%_16%_at_16%_34%,rgba(255,255,255,.75),transparent),radial-gradient(22%_12%_at_44%_18%,rgba(255,255,255,.55),transparent),radial-gradient(30%_17%_at_70%_40%,rgba(255,255,255,.7),transparent),radial-gradient(20%_12%_at_92%_22%,rgba(255,255,255,.55),transparent)]" />
+    <section ref={section} aria-labelledby="story-title" style={{ height: `${SCREENS * 100 + 100}svh` }} className={`${archivo.className} relative bg-[#090B09] leading-normal text-white`}>
+      <div ref={stage} style={{ top: headerHeight, height: `calc(100svh - ${headerHeight}px)` }} className="sticky overflow-hidden bg-[linear-gradient(180deg,#090B09_0%,#0b120a_38%,#132510_71%,#0c160a_72%,#070907_100%)] [container-type:size]">
+        <div ref={clouds} aria-hidden="true" className="absolute inset-y-0 -left-[35%] w-[150%] bg-[radial-gradient(22%_30%_at_24%_34%,rgba(10,198,82,.13),transparent),radial-gradient(22%_30%_at_78%_30%,rgba(165,250,0,.09),transparent)]" />
 
         {/* The scooter */}
         <div ref={stand} className="absolute bottom-[calc(86px+1cqh)] left-1/2 aspect-[1100/940] h-[min(74cqh,86cqw)] -translate-x-1/2 max-lg:h-[min(42cqh,82cqw)]">
-          <div ref={shadow} aria-hidden="true" className="absolute bottom-[1.5%] left-[3%] h-[7%] w-[94%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(10,25,0,.55),rgba(10,25,0,.22)_60%,transparent)]" />
+          <div aria-hidden="true" className="absolute -inset-x-[22%] -inset-y-[12%] bg-[radial-gradient(closest-side,rgba(98,232,36,.36),rgba(10,198,82,.14)_55%,transparent)]" />
+          <div ref={shadow} aria-hidden="true" className="absolute bottom-[1.5%] left-[3%] h-[7%] w-[94%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45)_55%,transparent)] shadow-[0_0_70px_12px_rgba(98,232,36,.28)]" />
           {!drawn && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={PHOTO} alt="" loading="lazy" style={PHOTO_PLACE} className="absolute h-auto max-w-none" />
@@ -435,7 +436,7 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
         </div>
         <div ref={streaks} aria-hidden="true" className="absolute inset-x-0 bottom-[calc(80px+1cqh)] h-[14cqh] opacity-0">
           {STREAKS.map(([height, length]) => (
-            <span key={height} style={{ bottom: `${height}cqh`, width: `${length}cqw` }} className="absolute left-0 h-[3px] rounded-full bg-[linear-gradient(90deg,transparent,#fff)]" />
+            <span key={height} style={{ bottom: `${height}cqh`, width: `${length}cqw` }} className="absolute left-0 h-[3px] rounded-full bg-[linear-gradient(90deg,transparent,#62E824)]" />
           ))}
         </div>
         <canvas ref={canvas} role="img" aria-label="Elesco G Classic in white and orange" className="absolute inset-0 size-full" />
@@ -443,7 +444,7 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
         {/* The words */}
         {CHAPTERS.map((item, i) => (
           <div key={item.name} ref={(el) => { panels.current[i] = el; }} style={{ opacity: i ? 0 : 1 }} className="pointer-events-none absolute inset-x-0 top-0 px-5 pt-[clamp(20px,5cqh,56px)] sm:px-8 lg:px-12">
-            {item.note && <p className="absolute inset-x-5 top-[calc(100cqh-94px)] m-0 text-center text-sm text-black/80">{item.note}</p>}
+            {item.note && <p className="absolute inset-x-5 top-[calc(100cqh-94px)] m-0 text-center text-sm text-neutral-300">{item.note}</p>}
             {i === 0 ? (
               <div className="text-center">
                 {/* <h2 id="story-title" className="m-0 text-[clamp(52px,min(14cqh,15cqw),150px)] font-extrabold leading-[0.92] tracking-[-0.04em] [font-stretch:114%]">G Classic</h2> */}
@@ -452,26 +453,26 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
             ) : (
               <div className="flex flex-col gap-[clamp(12px,2.4cqh,24px)] lg:flex-row lg:items-start lg:justify-between lg:gap-10">
                 <div className="lg:max-w-[min(29cqw,420px)]">
-                  <p className="mt-40 text-[clamp(20px,3.4cqh,30px)] font-bold leading-none">.0{i}</p>
+                  <p className="m-0 mt-16 w-fit lg:mt-40 bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] bg-clip-text text-transparent text-[clamp(20px,3.4cqh,30px)] font-bold leading-none">.0{i}</p>
                   <h3 className="m-0 mt-2 text-balance text-[clamp(28px,min(6.4cqh,4.4cqw),58px)] font-extrabold leading-[0.98] tracking-[-0.03em] [font-stretch:110%] max-lg:text-[clamp(26px,4.6cqh,44px)]">{item.title}</h3>
-                  <p className="m-0 mt-3 max-w-[37ch] text-[clamp(16px,2.1cqh,19px)] leading-snug text-black/80 max-lg:max-w-[44ch] [@media(max-height:620px)]:hidden">{item.text}</p>
+                  <p className="m-0 mt-3 max-w-[37ch] text-[clamp(16px,2.1cqh,19px)] leading-snug text-neutral-300 max-lg:max-w-[44ch] [@media(max-height:620px)]:hidden">{item.text}</p>
                 </div>
                 {item.specs && (
-                  <dl className="mt-50 lg:w-[min(28cqw,380px)]">
+                  <dl className="m-0 lg:mt-50 lg:w-[min(28cqw,380px)]">
                     {item.specs.map(([term, value, unit]) => (
-                      <div key={term} className="flex items-baseline justify-between gap-4 border-0 border-b border-solid border-black/30 py-[clamp(5px,1.1cqh,12px)]">
-                        <dt className="text-base">{term}</dt>
+                      <div key={term} className="flex items-baseline justify-between gap-4 border-0 border-b border-solid border-white/20 py-[clamp(5px,1.1cqh,12px)]">
+                        <dt className="text-base text-neutral-300">{term}</dt>
                         <dd className="m-0 text-right text-[clamp(19px,3cqh,28px)] font-bold leading-tight tracking-[-0.02em]">
-                          {value} {unit && <span className="whitespace-nowrap text-base font-medium tracking-normal">{unit}</span>}
+                          {value} {unit && <span className="whitespace-nowrap text-base font-medium tracking-normal text-[#62E824]">{unit}</span>}
                         </dd>
                       </div>
                     ))}
                   </dl>
                 )}
                 {item.features && (
-                  <ul className="mt-50 list-none p-0 max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-4 lg:w-[min(26cqw,320px)]">
+                  <ul className="m-0 lg:mt-50 list-none p-0 max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-4 lg:w-fit">
                     {item.features.map((name, n) => (
-                      <li key={name} className={`border-0 border-l-4 border-solid py-[clamp(5px,1.1cqh,12px)] pl-4 text-[clamp(17px,2.8cqh,25px)] font-bold leading-tight transition-colors duration-300 ${n === feature ? 'border-black text-black' : 'border-black/20 text-black/60'}`}>{name}</li>
+                      <li key={name} className={`border-0 border-l-4 border-solid py-[clamp(5px,1.1cqh,12px)] pl-4 text-[clamp(17px,2.8cqh,25px)] font-bold leading-tight transition-colors duration-300 ${n === feature ? 'border-[#62E824] text-[#62E824]' : 'border-white/20 text-white/60'}`}>{name}</li>
                     ))}
                   </ul>
                 )}
@@ -485,16 +486,16 @@ export default function ScooterStory({ whatsappNumber = '919910426104', headerHe
           <div className="relative lg:col-start-2">
             <div className="flex">
               {CHAPTERS.map((item, i) => (
-                <button key={item.name} type="button" aria-label={`Show ${item.name}`} aria-current={i === chapter ? 'step' : undefined} onClick={() => goTo(i)} className={`flex h-12 flex-1 cursor-pointer items-end justify-center rounded border-0 bg-transparent p-0 pb-5 text-[15px] font-semibold leading-none transition-colors ${i === chapter ? 'text-black' : 'text-black/70 hover:text-black'} ${FOCUS}`}>
+                <button key={item.name} type="button" aria-label={`Show ${item.name}`} aria-current={i === chapter ? 'step' : undefined} onClick={() => goTo(i)} className={`flex h-12 flex-1 cursor-pointer items-end justify-center rounded border-0 bg-transparent p-0 pb-5 text-[15px] font-semibold leading-none transition-colors ${i === chapter ? 'text-[#62E824]' : 'text-white/70 hover:text-white'} ${FOCUS}`}>
                   <span className="max-sm:hidden">{item.name}</span>
                 </button>
               ))}
             </div>
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-2 h-1.5 overflow-hidden rounded-full bg-black/20">
-              <div ref={thumb} className="h-full w-1/4 rounded-full bg-black" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-2 h-1.5 overflow-hidden rounded-full bg-white/15">
+              <div ref={thumb} className="h-full w-1/4 rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)]" />
             </div>
           </div>
-          <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className={`flex min-h-12 items-center justify-center justify-self-end whitespace-nowrap rounded-lg bg-black px-6 text-base font-bold text-white no-underline transition-colors hover:text-[#34cf3a] ${FOCUS}`}>
+          <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className={`flex min-h-12 items-center justify-center justify-self-end whitespace-nowrap rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] px-7 text-base font-bold text-black no-underline transition-[filter] hover:brightness-110 ${FOCUS}`}>
             Get price
           </a>
         </div>

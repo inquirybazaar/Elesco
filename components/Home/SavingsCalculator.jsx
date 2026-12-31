@@ -58,8 +58,8 @@ function usePrintOnView() {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       sheet.style.transform = '';
-      sheet.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], { duration: 1300, easing: 'cubic-bezier(.3,.7,.2,1)' });
-    }, { rootMargin: '0px 0px -8% 0px' });
+      sheet.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], { duration: 750, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    }, { rootMargin: '0px' });
     observer.observe(slot.current);
     return () => {
       observer.disconnect();

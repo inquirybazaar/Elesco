@@ -16,6 +16,7 @@ import {
   Gauge,
   Timer,
 } from "lucide-react";
+import AnimatedHeading from "../Layout/AnimatedHeading";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -93,7 +94,7 @@ export default function RideUpgrade({
       mm.add(
         "(prefers-reduced-motion: no-preference)",
         () => {
-          const once = (trigger, start = "top 82%") => ({
+          const once = (trigger, start = "top bottom") => ({
             trigger,
             start,
             once: true,
@@ -102,10 +103,10 @@ export default function RideUpgrade({
           // Heading Animation
 
           gsap.from("[data-line]", {
-            y: 36,
+            y: 28,
             autoAlpha: 0,
-            duration: 0.8,
-            stagger: 0.1,
+            duration: 0.5,
+            stagger: 0.05,
             ease: "power3.out",
             scrollTrigger: once("header"),
           });
@@ -115,25 +116,24 @@ export default function RideUpgrade({
           gsap
             .timeline({
               scrollTrigger: once(
-                "[data-banner]",
-                "top 78%"
+                "[data-banner]"
               ),
             })
             .from("[data-banner]", {
               clipPath:
                 "inset(0% 38% 0% 38% round 28px)",
-              duration: 1.2,
-              ease: "power3.inOut",
+              duration: 0.7,
+              ease: "power3.out",
               clearProps: "clipPath",
             })
             .from(
               "[data-light]",
               {
                 opacity: 0,
-                duration: 0.9,
+                duration: 0.5,
                 ease: "power2.out",
               },
-              0.8
+              0.25
             );
 
           // Image Scroll Zoom
@@ -158,12 +158,12 @@ export default function RideUpgrade({
           // Features Entrance Animation
 
           gsap.from("[data-tile]", {
-            y: 50,
+            y: 32,
             autoAlpha: 0,
-            duration: 0.8,
-            stagger: 0.12,
+            duration: 0.5,
+            stagger: 0.06,
             ease: "power3.out",
-            scrollTrigger: once("dl", "top 88%"),
+            scrollTrigger: once("dl"),
           });
 
           // Feature Icons Animation
@@ -171,24 +171,23 @@ export default function RideUpgrade({
           gsap.from("[data-icon]", {
             scale: 0,
             rotation: -40,
-            duration: 0.8,
-            stagger: 0.12,
+            duration: 0.5,
+            stagger: 0.06,
             ease: "back.out(1.9)",
-            scrollTrigger: once("dl", "top 88%"),
-            delay: 0.25,
+            scrollTrigger: once("dl"),
+            delay: 0.1,
           });
 
           // Bottom Content Animation
 
           gsap.from("[data-bottom]", {
-            y: 30,
+            y: 24,
             autoAlpha: 0,
-            duration: 0.8,
-            stagger: 0.12,
+            duration: 0.5,
+            stagger: 0.06,
             ease: "power3.out",
             scrollTrigger: once(
-              "[data-cta]",
-              "top 95%"
+              "[data-cta]"
             ),
           });
         }
@@ -226,13 +225,14 @@ export default function RideUpgrade({
 
           {/* Main Heading */}
 
-          <h2
-            id="upgrade-title"
-            data-line
-            className="m-0 mt-3 text-balance text-[clamp(34px,4vw,58px)] font-bold leading-[1.12] tracking-[-0.035em] text-white"
-          >
-            Go Electric with Elesco
-          </h2>
+          <AnimatedHeading
+  as="h2"
+  id="upgrade-title"
+  stagger={0.025}
+  className="m-0 mt-3 text-balance text-[clamp(34px,4vw,58px)] font-bold leading-[1.12] tracking-[-0.035em] text-white"
+>
+  Go Electric with Elesco
+</AnimatedHeading>
 
           {/* Description */}
 

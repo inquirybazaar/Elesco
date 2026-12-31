@@ -330,13 +330,13 @@ export default function Hero2() {
 
               {/* Heading */}
 
-              <h1 className="hero-heading m-0 mt-3 max-w-[14em] text-balance text-[clamp(35px,3.7vw,70px)] md:max-lg:text-[54px] font-extrabold leading-[1.04] tracking-[-0.045em] text-white [font-stretch:108%]">
+              <h1 className="hero-heading  m-0 mt-3 max-w-[14em] text-balance text-[clamp(35px,3.7vw,70px)] md:max-lg:text-[39px] font-bold leading-[1.04] tracking-[-0.045em] text-white ">
                 {currentSlide.title}
               </h1>
 
               {/* Description */}
 
-              <p className="hero-description m-0 mt-5 max-w-[56ch] text-[17px] leading-relaxed text-neutral-300 lg:text-lg">
+              <p className="hero-description m-0 mt-5 max-w-[56ch] text-[17px] leading-relaxed text-neutral-300 ">
                 {currentSlide.description}
               </p>
             </div>
@@ -351,7 +351,7 @@ export default function Hero2() {
 
               <Link
                 href={currentSlide.href}
-                className="group relative inline-flex min-h-14 items-center justify-center overflow-hidden rounded-full bg-[#8DC63F] px-8 text-base font-bold text-black no-underline transition-colors duration-300 hover:bg-[#34cf3a] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white lg:px-10 lg:text-lg"
+                className="group relative inline-flex min-h-14 items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] px-8 text-base font-bold text-black no-underline transition-colors duration-300 hover:bg-[#34cf3a] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white lg:px-10 lg:text-lg"
               >
                 <span className="relative z-10">
                   {currentSlide.buttonText}
@@ -369,7 +369,7 @@ export default function Hero2() {
               >
                 {/* Play Circle */}
 
-                <span className="relative flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full border-2 border-[#8DC63F] text-[#8DC63F] transition-all duration-300 group-hover:bg-[#8DC63F] group-hover:text-black md:h-[55px] md:w-[55px]">
+                <span className="relative flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full border-2 border-[#8DC63F]  transition-all duration-300 group-hover:bg-[#8DC63F] group-hover:text-black md:h-[55px] md:w-[55px]">
 
                   <span className="play-pulse absolute inset-0 rounded-full border border-[#8DC63F]" />
 
@@ -388,7 +388,7 @@ export default function Hero2() {
                     Play Video
                   </span>
 
-                  <span className="text-base font-bold text-white transition-colors duration-300 group-hover:text-[#8DC63F]">
+                  <span className="bg-transparent bg-clip-text text-white transition-colors duration-300 group-hover:bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] group-hover:text-transparent">
                     Watch Elesco Intro
                   </span>
                 </span>
@@ -432,12 +432,12 @@ export default function Hero2() {
             >
               <span
                 key={nextSlide.id}
-                className="next-title-animation text-[17px] font-bold leading-[1.3] tracking-[-0.025em] text-white transition-colors duration-300 group-hover:text-[#8DC63F] md:text-[21px] lg:text-[25px]"
+                className="next-title-animation text-[17px] font-bold leading-[1.3] tracking-[-0.025em] text-white transition-colors duration-300 bg-transparent bg-clip-text text-white transition-colors duration-300 group-hover:bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] group-hover:text-transparent md:text-[21px] lg:text-[25px]"
               >
                 {nextSlide.shortTitle}
               </span>
 
-              <span className="inline-flex items-center gap-3 text-base font-bold text-white transition-colors duration-300 group-hover:text-[#8DC63F]">
+              <span className="inline-flex items-center gap-3 text-base font-bold text-white transition-colors duration-300 bg-transparent bg-clip-text text-white transition-colors duration-300 group-hover:bg-[linear-gradient(105deg,#A5FA00_0%,#62E824_45%,#0AC652_100%)] group-hover:text-transparent">
                 Next Slide
 
                 <ArrowRight
