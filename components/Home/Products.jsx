@@ -312,6 +312,7 @@ export default function Products() {
                         src={product.image}
                         alt={product.name}
                         fill
+                        unoptimized
                         draggable={false}
                         sizes="(min-width: 1520px) 440px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
                         className="object-contain p-[6%] transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]"
